@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>DuoEdit: A Unified Local Video Editing Model Learning Only Two Primitive Operators</title>
+  <meta name="description" content="DuoEdit learns only removal and insertion, then composes replacement and mixed multi-subject video edits in a single inference run. Explore the paper, method, and video results.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DuoEdit: A Unified Local Video Editing Model Learning Only Two Primitive Operators">
+  <meta property="og:description" content="A unified local video editing model learning only removal and insertion. Explore zero-shot compositional edits in a single inference run.">
+  <meta property="og:image" content="assets/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/comparison-slider.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/results.css">
+  <link rel="stylesheet" href="assets/method-animation.css?v=method-steps-1">
+  <link rel="stylesheet" href="assets/mobile.css?v=method-steps-1">
+  <link rel="stylesheet" href="assets/theme.css?v=method-steps-1">
+  <link rel="stylesheet" href="assets/title.css">
+  <link rel="stylesheet" href="assets/navigation.css">
+  <link rel="stylesheet" href="assets/gallery-demo.css">
+  <link rel="preload" href="assets/fonts/duoedit-display.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/project.js" defer></script>
+  <script src="assets/wordmark.js" defer></script>
+  <script src="assets/cases.js?v=remove-chef-comparison-1" defer></script>
+  <script src="assets/media-loading.js" defer></script>
+  <script src="assets/source-overlay-style.js" defer></script>
+  <script src="assets/source-overlay.js" defer></script>
+  <script src="assets/comparison-slider.js" defer></script>
+  <script src="assets/gallery-sync.js" defer></script>
+  <script src="assets/gallery-demo.js" defer></script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/results.js" defer></script>
+  <script src="assets/data-flow.js" defer></script>
+  <script src="assets/pipeline-flow.js" defer></script>
+  <script src="assets/method-animation.js?v=method-step-bounds-1" defer></script>
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header page-dock">
+    <nav class="dock-shell" aria-label="Page navigation">
+      <a class="dock-brand" href="#main" aria-label="DuoEdit — back to top"><span class="duoedit-wordmark"><span class="title-duo">Duo</span><span class="title-edit">Edit</span></span></a>
+      <div class="dock-links">
+        <a class="dock-link" href="#gallery" aria-current="location">Gallery</a>
+        <a class="dock-link" href="#overview">Abstract</a>
+        <a class="dock-link" href="#results">Compositional</a>
+        <a class="dock-link" href="#interaction">HOI</a>
+        <a class="dock-link" href="#removal">Removal</a>
+        <a class="dock-link" href="#insertion">Insertion</a>
+        <a class="dock-link" href="#data-construction">Data</a>
+        <a class="dock-link" href="#pipeline">Pipeline</a>
+        <a class="dock-link" href="#ablation">Ablations</a>
+        <a class="dock-link" href="#limitations">Limitations</a>
+        <a class="dock-link" href="#citation">BibTeX</a>
+      </div>
+      <div class="dock-appearance">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: Auto. Switch to Light." title="Theme: Auto. Switch to Light.">
+          <svg data-theme-icon="auto" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6m-3-3.5V17"/></svg>
+          <svg data-theme-icon="light" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5V3m0 14v1.5M1.5 10H3m14 0h1.5M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>
+          <svg data-theme-icon="dark" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.5A7.4 7.4 0 0 1 7.5 3.2a7.4 7.4 0 1 0 9.3 9.3Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="paper-title">
+      <div class="container hero-content">
+        <header class="paper-header">
+        <h1 id="paper-title" class="paper-title" aria-label="DuoEdit: A Unified Local Video Editing Model Learning Only Two Primitive Operators">
+          <span class="title-brand duoedit-wordmark"><span class="title-duo">Duo</span><span class="title-edit">Edit</span></span>
+          <span class="title-subtitle"><span>A Unified Local Video Editing Model</span><span>Learning Only Two Primitive Operators</span></span>
+        </h1>
+        <div class="authors" aria-label="Authors">
+          <div class="author-row">
+          <span><a href="https://jiayi-wu-leo.github.io/" target="_blank" rel="noopener">Jiayi Wu</a><sup>1,*</sup></span>
+          <span><a href="https://www.hm-cai.com/" target="_blank" rel="noopener">Haoming Cai</a><sup>1,*</sup></span>
+          <span><a href="https://robotics.umd.edu/clark/faculty/1168/Cornelia-Ferm%C3%BCller" target="_blank" rel="noopener">Cornelia Fermuller</a><sup>1</sup></span>
+          <span><a href="https://search.asu.edu/profile/3020558" target="_blank" rel="noopener">Yezhou Yang</a><sup>2</sup></span>
+          </div>
+          <div class="author-row">
+          <span><a href="https://furong-huang.com/" target="_blank" rel="noopener">Furong Huang</a><sup>1</sup></span>
+          <span><a href="https://www.cs.umd.edu/people/metzler" target="_blank" rel="noopener">Christopher Metzler</a><sup>1</sup></span>
+          <span><a href="https://robotics.umd.edu/clark/faculty/350/Yiannis-Aloimonos" target="_blank" rel="noopener">Yiannis Aloimonos</a><sup>1</sup></span>
+          </div>
+        </div>
+        <p class="affiliations" aria-label="Author affiliations"><span><sup>1</sup> University of Maryland, College&nbsp;Park</span><span><sup>2</sup> Arizona State University</span></p>
+        <p class="author-notes">* Equal contribution.</p>
+        <div class="resource-links">
+          <a class="button button-dark" href="https://arxiv.org/abs/2611.35509" data-paper-link target="_blank" rel="noopener" aria-label="Paper on arXiv">
+            <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper
+          </a>
+          <a class="button button-light" id="code-link" href="https://github.com/jiayi-wu-umd/DuoEdit" rel="noopener" target="_blank" aria-label="Code on GitHub">
+            <svg class="resource-icon icon-github" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Code
+          </a>
+          <a class="button button-light" id="model-link" href="https://huggingface.co/JiayiWuLeo/DuoEdit" rel="noopener" target="_blank" aria-label="Model on Hugging Face">
+            <img class="resource-icon icon-huggingface" src="assets/icons/huggingface.svg" width="24" height="24" alt="">Model
+          </a>
+        </div>
+        </header>
+
+        <div id="gallery" class="homepage-gallery" role="region" aria-label="Compositional and human-object interaction editing gallery">
+        <div class="showcase" id="showcase" data-demo-phase="source">
+          <div class="showcase-controls" role="group" aria-labelledby="editor-panel-title">
+            <div class="editor-panel-header">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h4m-4 10h4"/></svg>
+              <span id="editor-panel-title">Edits</span>
+            </div>
+            <div id="edit-requests" class="edit-requests" aria-live="polite"></div>
+            <div class="editor-panel-footer">
+              <div id="showcase-run" class="showcase-run" aria-hidden="true">
+                <span class="duoedit-wordmark"><span class="title-duo">Duo</span><span class="title-edit">Edit</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v8a3 3 0 0 1-3 3H4m5-5-5 5 5 5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-viewport">
+            <div id="showcase-comparison" class="hero-comparison">
+              <video id="showcase-input" muted playsinline loop preload="none" poster="assets/posters/c01-input.jpg" aria-label="Source video"></video>
+              <video id="showcase-output" muted playsinline loop preload="none" poster="assets/posters/c01-ours.jpg" aria-label="DuoEdit edited video"></video>
+            </div>
+            <p id="gallery-status" class="gallery-status" role="status" hidden></p>
+          </div>
+        </div>
+        <div id="showcase-examples" class="example-strip" role="group" aria-label="Choose an editing example"></div>
+        </div>
+        <noscript><p class="noscript-note">Enable JavaScript to play and compare the video results. The paper and method figures remain available below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section overview-section" id="overview" aria-labelledby="overview-title">
+      <div class="container abstract-container">
+          <h2 id="overview-title">Abstract</h2>
+          <div class="abstract-copy">
+            <p>Local video editing requires fine-grained subject control while harmonizing associated scene effects. These demands become more challenging when different edits involve multiple interacting subjects, yet high-quality paired training videos for such compositional edits are difficult to obtain. We show that compositional editing does not require compositional training data: it can emerge from learning only two primitive operators, removal and insertion, on simple paired videos. Based on this philosophy, we present DuoEdit, a unified local video editing model in which the two primitives are controlled by independent conditions. Because these conditions are independent, they can be activated together, so replacement and mixed multi-subject edits are performed zero-shot in a single inference run. Additionally, to accept unaligned appearance references as persistent context throughout diffusion, DuoEdit decouples appearance from spatial guidance and learns to route each reference to its target box trajectory using shared subject IDs, enabling precise spatial control over each subject. Experimental results demonstrate that DuoEdit matches or surpasses state-of-the-art performance on removal and insertion, while producing more reliable zero-shot compositional edits than mainstream unified video editing models and sequential editing baselines.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="section results-section comparison-section" id="results" aria-labelledby="results-title">
+      <div class="container comparisons-container">
+        <div class="section-heading">
+          <h2 id="results-title">Compositional Video Editing</h2>
+        </div>
+        <div id="comparisons" class="comparison-explorer" data-categories="compositional">
+          <div id="case-panel" class="case-panel" role="region" aria-labelledby="results-title">
+            <div id="comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="video-grid" class="video-grid"></div>
+            <p id="example-note" class="example-note" hidden></p>
+            <div class="legend" aria-label="Input annotation legend">
+              <span><i class="legend-mask" aria-hidden="true"></i>Remove mask</span>
+              <span><i class="legend-box insert" aria-hidden="true"></i>Insert box</span>
+              <span><i class="legend-box replace" aria-hidden="true"></i>Replace box</span>
+              <span><i class="legend-number" aria-hidden="true">1</i>Subject ID</span>
+            </div>
+            <div class="picker-wrap">
+              <div id="case-picker" class="case-picker example-strip" role="group" aria-label="Choose a compositional editing example"></div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="noscript-note">Enable JavaScript to explore all video comparisons.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section results-section comparison-section" id="interaction" aria-labelledby="interaction-title">
+      <div class="container comparisons-container">
+        <div class="section-heading">
+          <h2 id="interaction-title">Human–Object Interaction</h2>
+        </div>
+        <div id="interaction-comparisons" class="comparison-explorer" data-categories="interaction" data-id-prefix="interaction-">
+          <div id="interaction-case-panel" class="case-panel" role="region" aria-labelledby="interaction-title">
+            <div id="interaction-comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="interaction-video-grid" class="video-grid"></div>
+            <p id="interaction-example-note" class="example-note" hidden></p>
+            <div class="picker-wrap">
+              <div id="interaction-case-picker" class="case-picker example-strip" role="group" aria-label="Choose a human-object interaction example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section comparison-section" id="removal" aria-labelledby="removal-title">
+      <div class="container comparisons-container">
+        <div class="section-heading">
+          <h2 id="removal-title">Object Removal</h2>
+        </div>
+        <div id="removal-comparisons" class="comparison-explorer" data-categories="removal" data-id-prefix="removal-">
+          <div id="removal-case-panel" class="case-panel" role="region" aria-labelledby="removal-title">
+            <div id="removal-comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="removal-video-grid" class="video-grid"></div>
+            <p id="removal-example-note" class="example-note" hidden></p>
+            <div class="legend" aria-label="Input annotation legend">
+              <span><i class="legend-mask" aria-hidden="true"></i>Remove mask</span>
+            </div>
+            <div class="picker-wrap">
+              <div id="removal-case-picker" class="case-picker example-strip" role="group" aria-label="Choose an object removal example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section comparison-section" id="insertion" aria-labelledby="insertion-title">
+      <div class="container comparisons-container">
+        <div class="section-heading">
+          <h2 id="insertion-title">Object Insertion</h2>
+        </div>
+        <div id="insertion-comparisons" class="comparison-explorer" data-categories="insertion" data-id-prefix="insertion-">
+          <div id="insertion-case-panel" class="case-panel" role="region" aria-labelledby="insertion-title">
+            <div id="insertion-comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="insertion-video-grid" class="video-grid"></div>
+            <p id="insertion-example-note" class="example-note" hidden></p>
+            <div class="legend" aria-label="Input annotation legend">
+              <span><i class="legend-box insert" aria-hidden="true"></i>Insert box</span>
+              <span><i class="legend-number" aria-hidden="true">1</i>Subject ID</span>
+            </div>
+            <div class="picker-wrap">
+              <div id="insertion-case-picker" class="case-picker example-strip" role="group" aria-label="Choose an object insertion example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-label="Method">
+      <div class="container method-container">
+        <section class="method-part" id="data-construction" aria-labelledby="data-construction-title">
+          <div class="section-intro centered">
+            <h2 id="data-construction-title">Data Construction</h2>
+            <p class="section-lead">Object-removal pairs provide supervision for both primitives. The original direction teaches removal; reversing the pair, with tracked subjects and augmented appearance references, teaches insertion.</p>
+          </div>
+          <figure class="flow-figure" data-flow="data" data-svg="assets/data-construction-animated.svg">
+            <div class="flow-diagram" id="data-flow-diagram" style="--flow-ratio: 1800 / 662" role="img" aria-label="Data construction flow: removal pairs are reversed for insertion; subject tracking, box trajectories, and augmented references provide matching conditions.">
+              <img data-src="assets/data-construction.webp" width="2400" height="883" decoding="async" alt="DuoEdit training data construction, from paired removal videos to insertion conditions with matching subject IDs.">
+              <noscript><img src="assets/data-construction.webp" width="2400" height="883" loading="lazy" alt="DuoEdit training data construction."></noscript>
+            </div>
+            <figcaption>
+              <div class="flow-caption-heading">
+                <button class="flow-step-button" type="button" data-flow-prev aria-label="Previous Data Construction step" aria-controls="data-flow-diagram" title="Previous step" hidden disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+                </button>
+                <p class="flow-stage">Start with removal pairs</p>
+                <button class="flow-step-button" type="button" data-flow-next aria-label="Next Data Construction step" aria-controls="data-flow-diagram" title="Next step" hidden disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="flow-description" id="data-flow-description">An object-present source video, its object-absent target, and a removal mask provide paired supervision for the removal primitive.</p>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="method-part" id="pipeline" aria-labelledby="pipeline-title">
+          <div class="section-intro centered">
+            <h2 id="pipeline-title"><span class="duoedit-wordmark"><span class="title-duo">Duo</span><span class="title-edit">Edit</span></span> Pipeline</h2>
+            <p class="section-lead">Independent removal and insertion conditions share one video diffusion model. Shared subject IDs connect reference appearance to box trajectories, enabling zero-shot compositional editing in a single inference run.</p>
+          </div>
+          <figure class="flow-figure" data-flow="pipeline" data-svg="assets/method-animated.svg">
+            <div class="flow-diagram" id="pipeline-flow-diagram" style="--flow-ratio: 1800 / 783" role="img" aria-label="DuoEdit pipeline: independent edit conditions and references are encoded as tokens, processed by a shared diffusion Transformer, and composed for zero-shot editing.">
+              <img data-src="assets/method.webp" width="2400" height="1044" decoding="async" alt="DuoEdit architecture with removal and insertion training, shared subject IDs, a diffusion Transformer, and zero-shot compositional inference.">
+              <noscript><img src="assets/method.webp" width="2400" height="1044" loading="lazy" alt="DuoEdit architecture and zero-shot compositional inference."></noscript>
+            </div>
+            <figcaption>
+              <div class="flow-caption-heading">
+                <button class="flow-step-button" type="button" data-flow-prev aria-label="Previous DuoEdit Pipeline step" aria-controls="pipeline-flow-diagram" title="Previous step" hidden disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+                </button>
+                <p class="flow-stage">Source and target videos</p>
+                <button class="flow-step-button" type="button" data-flow-next aria-label="Next DuoEdit Pipeline step" aria-controls="pipeline-flow-diagram" title="Next step" hidden disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="flow-description" id="pipeline-flow-description">Paired source and target videos define the removal or insertion task. The same pair is used in opposite directions for the two primitives.</p>
+            </figcaption>
+          </figure>
+        </section>
+      </div>
+    </section>
+
+    <section class="section study-section" id="ablation" aria-labelledby="ablation-title">
+      <div class="container comparisons-container">
+        <div class="section-heading"><h2 id="ablation-title">Ablations</h2></div>
+        <div id="ablation-comparisons" class="comparison-explorer" data-categories="ablation" data-id-prefix="ablation-">
+          <div id="ablation-case-panel" class="case-panel" role="region" aria-labelledby="ablation-title">
+            <div id="ablation-comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="ablation-video-grid" class="video-grid"></div>
+            <p id="ablation-example-note" class="example-note" hidden></p>
+            <div class="picker-wrap">
+              <div id="ablation-case-picker" class="case-picker example-strip" role="group" aria-label="Choose an ablation example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section study-section" id="limitations" aria-labelledby="limitations-title">
+      <div class="container comparisons-container">
+        <div class="section-heading"><h2 id="limitations-title">Limitations</h2></div>
+        <div id="limitation-comparisons" class="comparison-explorer" data-categories="limitation" data-id-prefix="limitation-">
+          <div id="limitation-case-panel" class="case-panel" role="region" aria-labelledby="limitations-title">
+            <div id="limitation-comparison-edit-requests" class="edit-requests" aria-label="Edit requests"></div>
+            <div id="limitation-video-grid" class="video-grid"></div>
+            <p id="limitation-example-note" class="example-note" hidden></p>
+            <div class="picker-wrap" hidden>
+              <div id="limitation-case-picker" class="case-picker example-strip" role="group" aria-label="Choose a limitation example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="container citation-container">
+        <div class="section-heading"><h2 id="citation-title">BibTeX</h2><button class="copy-button" id="copy-citation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy BibTeX</span></button></div>
+        <pre class="citation-code"><code id="bibtex">@misc{wu2026duoeditunifiedlocalvideo,
+  title  = {DuoEdit: A Unified Local Video Editing Model
+            Learning Only Two Primitive Operators},
+  author = {Jiayi Wu and Haoming Cai and Cornelia Fermuller
+            and Yezhou Yang and Furong Huang and Christopher Metzler
+            and Yiannis Aloimonos},
+  year   = {2026},
+  eprint = {2611.35509},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url    = {https://arxiv.org/abs/2611.35509},
+}</code></pre>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <noscript><style>.flow-diagram > img[data-src] { display: none; } .flow-diagram > noscript > img { display: block; width: 100%; height: auto; }</style></noscript>
+</body>
+</html>

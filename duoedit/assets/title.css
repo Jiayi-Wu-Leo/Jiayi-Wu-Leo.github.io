@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "DuoEdit Display";
+  src: url("./fonts/duoedit-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --duoedit-font: "DuoEdit Display", "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+}
+.duoedit-wordmark {
+  display: inline-block;
+  font-family: var(--duoedit-font);
+  font-size: 1em;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.duoedit-wordmark > .title-duo { color: var(--cyan); }
+.duoedit-wordmark > .title-edit { color: var(--purple); }
+
+/* A solid themed badge keeps both brand colors legible over moving video
+   and distinguishes our result from the neutral baseline labels. */
+.comparison-slider .comparison-label:has(> .duoedit-wordmark) {
+  border: 1px solid var(--cyan-border);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, var(--cyan-soft));
+  color: var(--ink);
+  box-shadow: var(--surface-shadow);
+  font-size: 14px;
+}
+
+.paper-header { max-width: 1360px; }
+.paper-title {
+  max-width: 1360px;
+  margin: 0 auto;
+  font-size: inherit;
+  line-height: normal;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+.paper-title .title-brand {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0;
+  margin-bottom: 16px;
+  font-family: var(--duoedit-font);
+  font-size: 84px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  white-space: nowrap;
+}
+.paper-title .title-subtitle {
+  display: block;
+  max-width: 1360px;
+  margin: 0 auto;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -.55px;
+}
+.paper-title .title-subtitle > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Give prose the same generous desktop rhythm as the video gallery,
+   while retaining the compact reading layout on phones and tablets. */
+@media (min-width: 1001px) {
+  .abstract-container { max-width: 1120px; }
+  .abstract-copy { font-size: 18px; line-height: 1.85; text-wrap: pretty; }
+  .section-intro { max-width: 1120px; }
+  .section-lead { max-width: 1080px; font-size: 17px; }
+}
+@media (min-width: 1200px) {
+  .authors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 22px;
+    row-gap: 7px;
+    font-size: clamp(18px, 1.4vw, 20px);
+  }
+  .author-row { display: contents; }
+}
+@media (max-width: 1000px) {
+  .paper-title .title-brand { font-size: 76px; }
+  .paper-title .title-subtitle { font-size: 27px; }
+}
+@media (max-width: 700px) {
+  .comparison-slider .comparison-label:has(> .duoedit-wordmark) { font-size: 13px; }
+  .paper-title .title-brand {
+    margin-bottom: 12px;
+    font-size: clamp(50px, 14.4vw, 58px);
+    line-height: 1.06;
+    letter-spacing: -2px;
+  }
+  .paper-title .title-subtitle {
+    font-size: clamp(17px, 4.1vw, 23px);
+    line-height: 1.35;
+    letter-spacing: -.5px;
+  }
+  .paper-title .title-subtitle > span {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}

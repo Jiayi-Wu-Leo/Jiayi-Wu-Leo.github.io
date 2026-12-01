@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --soft: #f6f8fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #eef2f7;
+  --ink: #202837;
+  --body-copy: #4e5b6e;
+  --muted: #637086;
+  --authors-color: #36586d;
+  --cyan: #087f9d;
+  --purple: #67468c;
+  --orange: #9b5b18;
+  --magenta: #a629a6;
+  --green: #287e30;
+  --line: #dfe5ee;
+  --line-strong: #bdcada;
+  --cyan-soft: #eaf5f8;
+  --cyan-border: #b9dbe5;
+  --purple-soft: #f1edf6;
+  --purple-border: #c7b7d9;
+  --orange-soft: #fbf2e8;
+  --orange-border: #e6c9a6;
+  --neutral-soft: #edf0f5;
+  --media-matte: #e9edf2;
+  --accent-ink: #ffffff;
+  --primary-fill: #29364b;
+  --primary-hover: #3c4d66;
+  --primary-ink: #ffffff;
+  --selection-fill: #cbe9f1;
+  --selection-ink: #183947;
+  --surface-shadow: 0 4px 22px rgba(29, 43, 67, .055);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10131a;
+  --soft: #141923;
+  --surface: #191f2b;
+  --surface-raised: #222b3a;
+  --surface-hover: #293448;
+  --ink: #e9edf5;
+  --body-copy: #c0c9d8;
+  --muted: #a2afc2;
+  --authors-color: #bad7ea;
+  --cyan: #75cddd;
+  --purple: #c1a9e7;
+  --orange: #e7b273;
+  --magenta: #ed96ed;
+  --green: #87d995;
+  --line: #303b4e;
+  --line-strong: #52647e;
+  --cyan-soft: #19323e;
+  --cyan-border: #345d6d;
+  --purple-soft: #2b253d;
+  --purple-border: #66547f;
+  --orange-soft: #352b20;
+  --orange-border: #705536;
+  --neutral-soft: #273142;
+  --media-matte: #0b0f16;
+  --accent-ink: #101820;
+  --primary-fill: #bed3eb;
+  --primary-hover: #d0e0f3;
+  --primary-ink: #142134;
+  --selection-fill: #335362;
+  --selection-ink: #f0f8fb;
+  --surface-shadow: 0 4px 22px rgba(0, 0, 0, .14);
+}
+/* The controller sets data-theme before styles load. This fallback also
+   respects the device setting when scripting is unavailable. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #10131a;
+    --soft: #141923;
+    --surface: #191f2b;
+    --surface-raised: #222b3a;
+    --surface-hover: #293448;
+    --ink: #e9edf5;
+    --body-copy: #c0c9d8;
+    --muted: #a2afc2;
+    --authors-color: #bad7ea;
+    --cyan: #75cddd;
+    --purple: #c1a9e7;
+    --orange: #e7b273;
+    --magenta: #ed96ed;
+    --green: #87d995;
+    --line: #303b4e;
+    --line-strong: #52647e;
+    --cyan-soft: #19323e;
+    --cyan-border: #345d6d;
+    --purple-soft: #2b253d;
+    --purple-border: #66547f;
+    --orange-soft: #352b20;
+    --orange-border: #705536;
+    --neutral-soft: #273142;
+    --media-matte: #0b0f16;
+    --accent-ink: #101820;
+    --primary-fill: #bed3eb;
+    --primary-hover: #d0e0f3;
+    --primary-ink: #142134;
+    --selection-fill: #335362;
+    --selection-ink: #f0f8fb;
+    --surface-shadow: 0 4px 22px rgba(0, 0, 0, .14);
+  }
+}
+
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--selection-fill); color: var(--selection-ink); }
+:focus-visible { outline-color: var(--cyan); }
+.authors { color: var(--authors-color); }
+.affiliations,
+.abstract-copy,
+.request-label,
+.flow-description,
+.video-panel figcaption { color: var(--body-copy); }
+.author-notes,
+.showcase-note,
+.sync-label,
+.showcase-caption,
+.request-action,
+.label-extra,
+.resource-pending,
+.figure-expand,
+.method-figure figcaption,
+.copy-status,
+.site-footer p,
+.back-top,
+.details-plus,
+.flow-step-number { color: var(--muted); }
+.site-header {
+  border-color: var(--line);
+  background: var(--paper);
+}
+.nav-links a { color: var(--muted); }
+.resource-pending span { border-color: var(--line); }
+.button-dark,
+.comparison-explorer .play-button {
+  background: var(--primary-fill);
+  color: var(--primary-ink);
+  box-shadow: none;
+}
+.button-dark:hover,
+.comparison-explorer .play-button:hover { background: var(--primary-hover); }
+.button-light,
+.gallery-nav-button,
+.copy-button {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.button-light:hover,
+.gallery-nav-button:hover:not(:disabled),
+.copy-button:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
+}
+.gallery-nav-button:disabled { color: var(--muted); }
+.showcase {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+.player-button,
+.restart-button { color: var(--body-copy); }
+.player-button:hover,
+.restart-button:hover { color: var(--cyan); }
+.status-dot { box-shadow: 0 0 0 3px var(--cyan-soft); }
+.request-arrow { color: var(--orange); }
+.request-number { background: var(--muted); color: var(--paper); }
+.edit-request.add .request-action { color: var(--cyan); }
+.edit-request.add .request-number { background: var(--cyan); color: var(--accent-ink); }
+.edit-request.replace .request-action { color: var(--orange); }
+.edit-request.replace .request-number { background: var(--orange); color: var(--accent-ink); }
+/* These are photographic reference cutouts. Retain their source colors and
+   a neutral paper canvas instead of applying any image-wide color filter. */
+.request-images img { border-color: #d9e0e8; background: #fff; }
+.noscript-note { background: var(--purple-soft); color: var(--body-copy); }
+.overview-section,
+.results-section,
+.citation-section,
+.site-footer { border-color: var(--line); }
+.results-section,
+.citation-section { background: var(--soft); }
+.site-footer { background: var(--paper); }
+.remove-symbol { background: var(--neutral-soft); color: var(--muted); }
+.insert-symbol { background: var(--cyan-soft); }
+.compose-symbol { background: var(--purple-soft); }
+summary { color: var(--body-copy); }
+.step-number { border-color: var(--line); color: var(--purple); }
+.citation-code {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--body-copy);
+}
+
+/* The embedded explorer previously defined its own palette. Inherit the
+   resolved page colors while retaining its scoped layout and semantics. */
+.comparison-explorer {
+  --paper: var(--soft);
+  --ink: inherit;
+  --muted: inherit;
+  --cyan: inherit;
+  --purple: inherit;
+  --line: inherit;
+  --pale-blue: var(--cyan-soft);
+  --pale-purple: var(--purple-soft);
+}
+#removal.comparison-section .comparison-explorer,
+.study-section + .study-section .comparison-explorer { --paper: inherit; }
+.comparison-explorer .category-tabs,
+.comparison-explorer .case-picker {
+  scrollbar-color: var(--line-strong) transparent;
+}
+.comparison-explorer .category-tabs a span {
+  background: var(--neutral-soft);
+  color: var(--muted);
+}
+.comparison-explorer .category-tabs a[aria-selected="true"] span {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+.comparison-explorer .icon-button,
+.comparison-explorer .method-controls select,
+.comparison-explorer .method-controls option,
+.comparison-explorer .edit-request {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.comparison-explorer .edit-request + .edit-request { border-color: var(--line); }
+.comparison-explorer .edit-request[data-role="add"] {
+  border-color: var(--cyan-border);
+  background: var(--cyan-soft);
+}
+.comparison-explorer .edit-request[data-role="replace"] {
+  border-color: var(--orange-border);
+  background: var(--orange-soft);
+}
+.comparison-explorer .request-verb { color: var(--muted); }
+.comparison-explorer .request-name { color: var(--body-copy); }
+.comparison-explorer .request-arrow { color: var(--orange); }
+.comparison-explorer .edit-request[data-role="add"] .request-verb { color: var(--cyan); }
+.comparison-explorer .edit-request[data-role="replace"] .request-verb { color: var(--orange); }
+.comparison-explorer .edit-request[data-tone="magenta"] { --subject-tone: var(--magenta); }
+.comparison-explorer .edit-request[data-tone="green"] { --subject-tone: var(--green); }
+.comparison-explorer .edit-request:is([data-tone="magenta"], [data-tone="green"]) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+.comparison-explorer .edit-request:is([data-tone="magenta"], [data-tone="green"]) .request-verb {
+  color: var(--subject-tone);
+}
+.comparison-explorer .edit-request:is([data-tone="magenta"], [data-tone="green"]) .request-number {
+  background: var(--subject-tone);
+  color: var(--accent-ink);
+}
+.comparison-explorer .quiet-button { color: var(--body-copy); }
+.comparison-explorer .quiet-button:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+.comparison-explorer .icon-button:not(:disabled):hover,
+.comparison-explorer .all-button[aria-pressed="true"] {
+  border-color: var(--cyan-border);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+.comparison-explorer .playback-status,
+.comparison-explorer .gallery-hint { color: var(--muted); }
+.comparison-explorer .ours-badge { background: var(--cyan-soft); color: var(--cyan); }
+.comparison-explorer .example-note {
+  border-color: var(--purple-border);
+  background: var(--purple-soft);
+  color: var(--body-copy);
+}
+.comparison-explorer .no-script { background: var(--purple-soft); color: var(--body-copy); }
+.comparison-slider,
+.video-frame,
+.comparison-explorer .video-frame,
+.comparison-explorer .video-frame video { background: var(--media-matte); }
+.comparison-slider:has(.comparison-range:focus-visible),
+.comparison-slider:has(.comparison-range:focus-visible) .comparison-grip {
+  outline-color: var(--cyan);
+}
+
+/* Scientific figures remain documents with their original light canvas.
+   The surrounding frame, description, and controls follow the page theme. */
+.flow-diagram,
+.method-figure > a { border-color: var(--line); background: var(--surface); }
+.flow-diagram > svg,
+.flow-diagram > img { border-radius: 3px; background: #fff; }
+.flow-stage { color: var(--cyan); }

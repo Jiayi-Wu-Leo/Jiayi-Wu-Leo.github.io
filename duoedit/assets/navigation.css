@@ -1,0 +1,134 @@
+:root {
+  --dock-top: max(14px, env(safe-area-inset-top));
+  --dock-offset: calc(var(--dock-top) + 76px);
+  --dock-glass: rgba(255, 255, 255, .92);
+  --dock-shadow: 0 8px 30px rgba(29, 43, 67, .09), 0 1px 4px rgba(29, 43, 67, .04);
+}
+html[data-theme="dark"] {
+  --dock-glass: rgba(25, 31, 43, .94);
+  --dock-shadow: 0 8px 30px rgba(0, 0, 0, .24), 0 1px 4px rgba(0, 0, 0, .12);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --dock-glass: rgba(25, 31, 43, .94);
+    --dock-shadow: 0 8px 30px rgba(0, 0, 0, .24);
+  }
+}
+
+html { scroll-padding-top: var(--dock-offset); }
+.hero { padding-top: calc(var(--dock-offset) + 22px); }
+.homepage-gallery { scroll-margin-top: 0; }
+.page-dock {
+  position: fixed;
+  z-index: 50;
+  top: var(--dock-top);
+  right: 0;
+  left: 0;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--dock-shadow);
+  backdrop-filter: none;
+}
+.dock-shell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 5px;
+}
+.dock-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 15px;
+  border-radius: 999px;
+  font-family: var(--duoedit-font);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+.dock-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+}
+.dock-links::-webkit-scrollbar { display: none; }
+.dock-link {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 11px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.dock-link:hover { background: var(--surface-hover); color: var(--ink); }
+.dock-link[aria-current="location"] { background: var(--cyan-soft); color: var(--cyan); }
+.dock-appearance {
+  flex: none;
+  margin-left: 5px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--body-copy);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.theme-toggle:hover { background: var(--surface-hover); color: var(--cyan); }
+.theme-toggle svg { display: none; width: 20px; height: 20px; }
+html[data-theme-mode="auto"] [data-theme-icon="auto"],
+html[data-theme-mode="light"] [data-theme-icon="light"],
+html[data-theme-mode="dark"] [data-theme-icon="dark"] { display: block; }
+html:not([data-theme-mode]) .dock-appearance { display: none; }
+.page-dock :focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+
+/* Only the compact dock is translucent; its blur never animates. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-dock {
+    background: var(--dock-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (max-width: 700px) {
+  :root { --dock-top: max(10px, env(safe-area-inset-top)); }
+  .page-dock { max-width: calc(100% - 24px); }
+  .dock-shell { padding: 4px; }
+  .dock-brand { display: none; }
+  .dock-link { padding-inline: 12px; font-size: 14px; }
+  .hero { padding-top: calc(var(--dock-offset) + 12px); }
+  .dock-appearance { margin-left: 3px; padding-left: 3px; }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .page-dock { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-link, .theme-toggle { transition: none; }
+}

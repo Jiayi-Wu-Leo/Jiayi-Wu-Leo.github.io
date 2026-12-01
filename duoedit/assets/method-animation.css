@@ -1,0 +1,97 @@
+.method-part + .method-part {
+  margin-top: 72px;
+  padding-top: 68px;
+  border-top: 1px solid var(--line);
+}
+.flow-figure { margin: 34px 0 0; }
+.method-part .section-intro, .method-part .section-lead { max-width: none; }
+.flow-diagram {
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.flow-diagram > img,
+.flow-diagram > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--flow-ratio);
+}
+.flow-module { opacity: 0; }
+.flow-module[data-flow-visible="true"] { opacity: 1; }
+.flow-figure[data-loaded="true"] .flow-module {
+  transition: opacity 400ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-module { transition: none !important; }
+}
+.flow-caption-heading {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 620px;
+  min-height: 52px;
+  margin: 19px auto 0;
+}
+.flow-stage {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--cyan);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.flow-step-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--body-copy);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.flow-step-button[hidden] { display: none; }
+.flow-step-button[data-flow-prev] { grid-column: 1; grid-row: 1; }
+.flow-step-button[data-flow-next] { grid-column: 3; grid-row: 1; }
+.flow-step-button svg { width: 22px; height: 22px; pointer-events: none; }
+.flow-step-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.flow-step-button:active { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan); }
+@media (hover: hover) {
+  .flow-step-button:hover { background: var(--surface-hover); border-color: var(--line-strong); color: var(--cyan); }
+}
+.flow-description {
+  min-height: 3.6em;
+  margin: 8px 0 0;
+  color: var(--body-copy, #5d5a69);
+  font-size: 16px;
+  line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .method-part + .method-part { margin-top: 38px; padding-top: 38px; }
+  .flow-figure { margin-top: 25px; }
+  .flow-diagram { padding: 9px 4px; border-radius: 7px; }
+  .flow-caption-heading { gap: 12px; min-height: 48px; margin-top: 12px; }
+  .flow-stage { font-size: 16px; line-height: 1.5; }
+  .flow-description { min-height: 7.2em; margin-top: 8px; font-size: 15px; line-height: 1.8; }
+}
+@media (max-width: 500px) {
+  .flow-description { min-height: 10.8em; }
+}
+@media (max-width: 360px) {
+  .flow-description { min-height: 12.6em; }
+}
