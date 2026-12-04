@@ -1,0 +1,37 @@
+/* Keep the opening identity consistent across both project pages. */
+:root {
+  --brand-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --brand-robot-red: 23;
+  --brand-robot-green: 25;
+  --brand-robot-blue: 35;
+  --brand-robot: rgb(var(--brand-robot-red), var(--brand-robot-green), var(--brand-robot-blue));
+  --brand-zero: #d8ddff;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--brand-robot);
+  font-family: var(--brand-font);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -.7px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark > img {
+  display: block;
+  flex-shrink: 0;
+  width: 37px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.wordmark .zero { color: var(--brand-zero); }
+
+.brand-plate {
+  padding: .36em .6em;
+  background: transparent;
+}

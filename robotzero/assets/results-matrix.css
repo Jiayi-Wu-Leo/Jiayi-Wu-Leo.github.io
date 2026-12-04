@@ -1,0 +1,701 @@
+/* Shared comparison galleries; source media crops stay inline. */
+:is(#results, #ablation, #contact) .results-matrix {
+  display: grid;
+  gap: 24px;
+}
+:is(#results, #ablation, #contact) .embodiment-family {
+  min-width: 0;
+}
+:is(#results, #ablation, #contact) .embodiment-family + .embodiment-family {
+  padding-top: 24px;
+  border-top: 1px solid var(--theme-border);
+}
+:is(#results, #ablation, #contact) .embodiment-family-heading {
+  margin-bottom: 24px;
+}
+:is(#results, #ablation, #contact) .embodiment-family-title,
+:is(#results, #ablation, #contact) #matrix-human-title {
+  margin: 0;
+  color: var(--theme-text);
+  font-size: clamp(23px, 2.3vw, 28px);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+:is(#results, #ablation, #contact) .human-results {
+  min-width: 0;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--theme-border);
+}
+:is(#results, #ablation, #contact) #human-gallery,
+#ablation-gallery,
+#contact-gallery {
+  min-width: 0;
+}
+#comparison-human .embodiment-heading:has(.matrix-play[hidden]),
+#ablation-player .embodiment-heading:has(.matrix-play[hidden]),
+#contact-player .embodiment-heading:has(.matrix-play[hidden]) {
+  display: none;
+}
+:is(#results, #ablation, #contact) .embodiment-family-rows {
+  display: grid;
+  min-width: 0;
+}
+:is(#results, #ablation, #contact) .embodiment-row {
+  min-width: 0;
+  scroll-margin-top: 110px;
+}
+:is(#results, #ablation, #contact) .embodiment-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 32px;
+  margin-bottom: 14px;
+}
+:is(#results, #ablation, #contact) .matrix-embodiment-tags {
+  display: flex;
+  flex: 1 1 420px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+:is(#results, #ablation, #contact) .matrix-embodiment-tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--theme-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+:is(#results, #ablation, #contact) .matrix-embodiment-tag:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+}
+:is(#results, #ablation, #contact) .matrix-embodiment-tag.is-current,
+:is(#results, #ablation, #contact) .matrix-embodiment-tag[aria-pressed="true"] {
+  color: var(--theme-accent-text);
+  background: var(--theme-hover);
+  border-color: var(--theme-control-border);
+}
+:is(#results, #ablation, #contact) .matrix-embodiment-tag:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+:is(#results, #ablation, #contact) .embodiment-row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+:is(#results, #ablation, #contact) .embodiment-row-controls[hidden],
+:is(#results, #ablation, #contact) .embodiment-row-controls:has(> .matrix-play[hidden]) {
+  display: none;
+}
+:is(#results, #ablation, #contact) .sample-browser {
+  --preview-width: 68px;
+  --preview-height: max(44px, calc(var(--preview-width) / 1.5));
+  min-width: 0;
+  margin-top: 16px;
+}
+:is(#results, #ablation, #contact) .matrix-samples {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  align-items: start;
+  column-gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+:is(#results, #ablation, #contact) .matrix-samples > .icon-button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--preview-height);
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  color: var(--theme-secondary);
+  background: var(--theme-raised);
+  cursor: pointer;
+}
+:is(#results, #ablation, #contact) .matrix-samples > .icon-button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  pointer-events: none;
+}
+:is(#results, #ablation, #contact) .matrix-sample-prev::before {
+  transform: translateX(2px) rotate(135deg);
+}
+:is(#results, #ablation, #contact) .matrix-sample-next::before {
+  transform: translateX(-2px) rotate(-45deg);
+}
+:is(#results, #ablation, #contact) .matrix-sample-prev {
+  grid-column: 1;
+  grid-row: 1;
+}
+:is(#results, #ablation, #contact) .matrix-sample-next {
+  grid-column: 3;
+  grid-row: 1;
+}
+:is(#results, #ablation, #contact) .matrix-samples > .icon-button:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+}
+:is(#results, #ablation, #contact) .matrix-samples > .icon-button:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+:is(#results, #ablation, #contact) .matrix-play {
+  flex: 0 0 auto;
+  min-height: 40px;
+  color: var(--theme-secondary);
+  background: var(--theme-raised);
+  border-color: var(--theme-control-border);
+  font-size: 12px;
+}
+:is(#results, #ablation, #contact) .matrix-play[hidden] {
+  display: none;
+}
+:is(#results, #ablation, #contact) .matrix-play:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+}
+:is(#results, #ablation, #contact) .matrix-play:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+:is(#results, #ablation, #contact) .sample-gallery {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 180px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+:is(#results, #ablation, #contact) .sample-gallery::-webkit-scrollbar {
+  display: none;
+}
+:is(#results, #ablation, #contact) .sample-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+:is(#results, #ablation, #contact) .sample-slide:empty {
+  border-radius: 6px;
+  background: var(--theme-surface);
+}
+:is(#results, #ablation, #contact) .sample-previews {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 2px 6px;
+  overflow-x: auto;
+  scroll-behavior: auto;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-border) transparent;
+}
+:is(#results, #ablation, #contact) .sample-previews::-webkit-scrollbar {
+  height: 3px;
+}
+:is(#results, #ablation, #contact) .sample-previews::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--theme-border);
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview {
+  position: relative;
+  flex: 0 0 var(--preview-width);
+  width: var(--preview-width);
+  min-height: 44px;
+  aspect-ratio: 3 / 2;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid var(--theme-border);
+  border-radius: 5px;
+  background: var(--theme-surface);
+  opacity: .65;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview.starts-embodiment:not(:first-child) {
+  margin-inline-start: 12px;
+  overflow: visible;
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview.starts-embodiment:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: -11px;
+  width: 1px;
+  background: var(--theme-border);
+  pointer-events: none;
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview:hover,
+:is(#results, #ablation, #contact) .matrix-sample-preview.is-current {
+  opacity: 1;
+  border-color: var(--theme-accent);
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview.is-current {
+  box-shadow: 0 0 0 1px var(--theme-accent);
+}
+:is(#results, #ablation, #contact) .matrix-sample-preview:focus-visible,
+:is(#results, #ablation, #contact) .sample-gallery:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+:is(#results, #ablation, #contact) .embodiment-comparison {
+  --comparison-column-gap: clamp(12px, 1.5vw, 18px);
+  display: grid;
+  /* Five equal video widths, plus the input divider and three result-column gaps. */
+  grid-template-columns: minmax(0, calc((100% - 49px - 3 * var(--comparison-column-gap)) / 5)) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+:is(#results, #ablation, #contact) .embodiment-inputs,
+:is(#results, #ablation, #contact) .embodiment-predictions {
+  min-width: 0;
+}
+:is(#results, #ablation, #contact) .embodiment-predictions {
+  position: relative;
+  padding-left: 25px;
+}
+:is(#results, #ablation, #contact) .embodiment-predictions::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--theme-border);
+  opacity: .75;
+}
+:is(#results, #ablation, #contact) .matrix-group-label {
+  margin: 0 0 12px;
+  color: var(--theme-muted);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+:is(#results, #ablation, #contact) .embodiment-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+:is(#results, #ablation, #contact) .embodiment-videos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px var(--comparison-column-gap);
+}
+:is(#results, #ablation, #contact) .human-results .embodiment-comparison {
+  /* Two equal pairs of videos, separated by the shared input/result divider. */
+  grid-template-columns: minmax(0, calc((100% - 49px) / 2)) minmax(0, 1fr);
+}
+:is(#results, #ablation, #contact) .human-results .embodiment-input-grid,
+:is(#results, #ablation, #contact) .human-results .embodiment-videos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px var(--comparison-column-gap);
+}
+:is(#results, #ablation, #contact) .human-results .embodiment-input-grid {
+  width: 100%;
+}
+:is(#results, #ablation, #contact) .result-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+:is(#results, #ablation, #contact) .result-tile figcaption {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  margin: 0;
+  color: var(--theme-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+:is(#results, #ablation, #contact) .matrix-baseline-picker {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--theme-secondary);
+}
+:is(#results, #ablation, #contact) .matrix-baseline-picker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+:is(#results, #ablation, #contact) .matrix-baseline-select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 25px;
+  min-height: 0;
+  padding: 2px 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--theme-secondary);
+  background: transparent;
+  font: inherit;
+  line-height: 1.4;
+  text-align: center;
+  text-align-last: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color .18s ease, background-color .18s ease;
+}
+:is(#results, #ablation, #contact) .matrix-baseline-select:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+}
+:is(#results, #ablation, #contact) .matrix-baseline-select:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+  color: var(--theme-accent-text);
+  background: var(--theme-hover);
+}
+:is(#results, #ablation, #contact) .matrix-baseline-picker:focus-within::after {
+  color: var(--theme-accent-text);
+}
+:is(#results, #ablation, #contact) .matrix-baseline-select option {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+}
+:is(#results, #ablation, #contact) .matrix-baseline-select option:disabled {
+  color: var(--theme-muted);
+}
+:is(#results, #ablation, #contact) .media-window {
+  flex: 0 0 auto;
+  width: 100%;
+  border-radius: 6px;
+  background: var(--theme-surface);
+}
+:is(#results, #ablation, #contact) .result-tile.is-ours .media-window {
+  box-shadow: 0 0 0 1px var(--theme-accent);
+}
+:is(#results, #ablation, #contact) .matrix-brand {
+  gap: 5px;
+  font-size: 15px;
+  letter-spacing: -.45px;
+  line-height: 1;
+}
+:is(#results, #ablation, #contact) .matrix-brand > img {
+  width: 24px;
+  height: 21px;
+}
+:is(#results, #ablation, #contact) .contact-overlay {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+:is(#results, #ablation, #contact) .sample-slide.show-contact .contact-overlay {
+  opacity: 1;
+}
+:is(#results, #ablation, #contact) .load-status {
+  margin: 12px 0 0;
+  color: var(--theme-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+:is(#results, #ablation, #contact) .load-status:empty {
+  display: none;
+}
+:is(#results, #ablation, #contact) .gallery-note {
+  margin-top: 32px;
+  color: var(--theme-muted);
+  font-size: 12px;
+}
+:is(#results, #ablation, #contact) .gallery-note a {
+  color: var(--theme-accent-text);
+}
+@media (max-width: 1000px) {
+  :is(#results, #ablation, #contact) .embodiment-comparison,
+  :is(#results, #ablation, #contact) .human-results .embodiment-comparison {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-input-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 400px);
+  }
+  :is(#results, #ablation, #contact) .embodiment-predictions {
+    padding: 22px 0 0;
+  }
+  :is(#results, #ablation, #contact) .embodiment-predictions::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: 1px;
+  }
+}
+@media (max-width: 760px) {
+  :is(#results, #ablation, #contact) .results-matrix {
+    gap: 20px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-family + .embodiment-family {
+    padding-top: 20px;
+  }
+  :is(#results, #ablation, #contact) .human-results {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-family-heading {
+    margin-bottom: 20px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-heading {
+    align-items: stretch;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+  }
+  :is(#results, #ablation, #contact) .matrix-embodiment-tags {
+    flex-basis: 100%;
+  }
+  :is(#results, #ablation, #contact) .matrix-embodiment-tag {
+    min-height: 44px;
+    padding-inline: 11px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-row-controls {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+  :is(#results, #ablation, #contact) .sample-browser {
+    --preview-width: 60px;
+  }
+  :is(#results, #ablation, #contact) .matrix-samples {
+    grid-template-columns: 26px minmax(0, 1fr) 26px;
+    column-gap: 6px;
+  }
+  :is(#results, #ablation, #contact) .matrix-play {
+    min-height: 44px;
+  }
+  :is(#results, #ablation, #contact) .embodiment-videos,
+  :is(#results, #ablation, #contact) .human-results .embodiment-input-grid,
+  :is(#results, #ablation, #contact) .human-results .embodiment-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  :is(#results, #ablation, #contact) .result-tile {
+    gap: 8px;
+  }
+  :is(#results, #ablation, #contact) .result-tile figcaption {
+    min-height: 24px;
+    font-size: 12px;
+  }
+  :is(#results, #ablation, #contact) .matrix-baseline-select {
+    height: 24px;
+  }
+  :is(#results, #ablation, #contact) .matrix-brand {
+    font-size: 14px;
+  }
+  :is(#results, #ablation, #contact) .matrix-brand > img {
+    width: 22px;
+    height: 19px;
+  }
+  :is(#results, #ablation, #contact) .gallery-note {
+    margin-top: 26px;
+  }
+}
+/* Keep the visible navigation rails slim while giving touch controls room. */
+@media (max-width: 760px), (pointer: coarse) {
+  :is(#results, #ablation, #contact) .matrix-samples {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+  :is(#results, #ablation, #contact) .matrix-samples > .icon-button {
+    position: relative;
+    isolation: isolate;
+    min-height: 44px;
+    background: transparent;
+    touch-action: manipulation;
+  }
+  :is(#results, #ablation, #contact) .matrix-samples > .icon-button::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: calc(50% - 13px);
+    width: 26px;
+    border-radius: 3px;
+    background: var(--theme-raised);
+    pointer-events: none;
+  }
+  :is(#results, #ablation, #contact) .matrix-samples > .icon-button:hover {
+    background: transparent;
+  }
+  :is(#results, #ablation, #contact) .matrix-samples > .icon-button:hover::after {
+    background: var(--theme-hover);
+  }
+  :is(#results, #ablation, #contact) .result-tile figcaption {
+    min-height: 44px;
+  }
+  :is(#results, #ablation, #contact) .matrix-baseline-select {
+    height: 44px;
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+}
+/* Contact clips are complete composite figures, shown without cropping. */
+#contact .sample-gallery {
+  min-height: 0;
+}
+#contact .contact-figure.embodiment-videos {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+#contact .sample-browser {
+  --preview-width: 104px;
+  --preview-height: max(44px, calc(var(--preview-width) * 482 / 984));
+}
+#contact .matrix-sample-preview {
+  height: var(--preview-height);
+  aspect-ratio: auto;
+}
+#contact .matrix-sample-preview > img {
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  #contact .sample-browser {
+    --preview-width: 88px;
+  }
+}
+/* Keep each ablation input directly above its corresponding result. */
+#ablation .embodiment-comparison {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--comparison-column-gap);
+}
+#ablation :is(.embodiment-inputs, .embodiment-predictions, .embodiment-input-grid, .embodiment-videos) {
+  display: contents;
+}
+#ablation .embodiment-predictions::before {
+  display: none;
+}
+#ablation .embodiment-input-grid > .result-tile {
+  grid-row: 1;
+}
+#ablation .embodiment-videos > .result-tile {
+  grid-row: 2;
+}
+#ablation .result-tile[data-method="First frame (input)"],
+#ablation .result-tile[data-method="GT video"] {
+  grid-column: 1;
+}
+#ablation .result-tile[data-method="Control: hand skeleton"],
+#ablation .result-tile[data-method="Hand skeleton"] {
+  grid-column: 2;
+}
+#ablation .result-tile[data-method="Control: 3D tracks"],
+#ablation .result-tile[data-method="3D tracks"] {
+  grid-column: 3;
+}
+#ablation .result-tile[data-method="Control: VGA"],
+#ablation .result-tile[data-method="VGA (ours)"] {
+  grid-column: 4;
+}
+@media (max-width: 760px) {
+  #ablation .embodiment-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  #ablation .result-tile[data-method="Control: 3D tracks"],
+  #ablation .result-tile[data-method="3D tracks"] {
+    grid-column: 1;
+  }
+  #ablation .result-tile[data-method="Control: VGA"],
+  #ablation .result-tile[data-method="VGA (ours)"] {
+    grid-column: 2;
+  }
+  #ablation .result-tile[data-method="Control: 3D tracks"],
+  #ablation .result-tile[data-method="Control: VGA"] {
+    grid-row: 3;
+  }
+  #ablation .result-tile[data-method="3D tracks"],
+  #ablation .result-tile[data-method="VGA (ours)"] {
+    grid-row: 4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#results, #ablation, #contact) .contact-overlay,
+  :is(#results, #ablation, #contact) .matrix-embodiment-tag,
+  :is(#results, #ablation, #contact) .matrix-baseline-select,
+  :is(#results, #ablation, #contact) .matrix-sample-preview {
+    transition: none;
+  }
+}

@@ -1,0 +1,85 @@
+.theme-control {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--theme-control-border, #bfc5ee);
+  border-radius: 50%;
+  color: var(--theme-text, #171923);
+  background: var(--theme-raised, #ffffff);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.theme-toggle:hover {
+  color: var(--theme-accent-text, #3730a3);
+  background: var(--theme-hover, #eef0ff);
+  border-color: var(--theme-accent, #4f46e5);
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--theme-accent, #4f46e5); outline-offset: 3px; }
+.theme-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle svg[hidden] { display: none; }
+
+/* Reveal the control with the dock without enlarging the opening wordmark. */
+.topbar .theme-control {
+  width: calc(36px * var(--nav-progress, 0));
+  opacity: clamp(0, calc((var(--nav-progress, 0) - .2) * 1.25), 1);
+  transition: width .14s ease-out, opacity .14s ease-out;
+}
+.topbar:not(.is-expanded) .theme-control { visibility: hidden; pointer-events: none; }
+.results-tools { display: flex; align-items: center; gap: 10px; }
+
+@media (max-width: 720px) {
+  .topbar .nav-inner { column-gap: calc(9px * var(--nav-progress, 0)); }
+  .topbar .nav-links { gap: 8px; }
+}
+@media (max-width: 400px) {
+  .topbar .nav-links > a[href="#method"] { display: none; }
+  .results-tools { gap: 6px; }
+  .results-topbar { gap: 8px; padding-inline: 10px; }
+  .results-topbar .results-home { gap: 4px; padding-inline: 6px; font-size: 14px; }
+  .results-topbar .results-home > img { width: 24px; }
+  .results-topbar .results-playback { padding-inline: 7px; font-size: 11px; }
+}
+@media (max-width: 370px) {
+  .topbar .nav-inner { column-gap: calc(4px * var(--nav-progress, 0)); }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .theme-toggle {
+    position: relative;
+  }
+  .theme-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+  }
+  .topbar .nav-links > a {
+    min-height: 44px;
+    line-height: 44px;
+    touch-action: manipulation;
+  }
+  .topbar .nav-inner {
+    padding-block: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar .theme-control { transition: none; }
+}

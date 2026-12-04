@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RobotZero results</title>
+  <script>
+    (() => {
+      const sections = {
+        results: "results",
+        contact: "contact",
+        ablation: "ablation",
+        human: "human",
+        xarm_robotiq: "comparison-grippers",
+        franka_tri: "comparison-grippers",
+        franka_robotiq: "comparison-grippers",
+        xarm_allegro: "comparison-dexterous-hands",
+        xarm_inspire: "comparison-dexterous-hands",
+        vega_sharpa: "comparison-dexterous-hands",
+        g1_inspire: "comparison-dexterous-hands"
+      };
+      const hash = location.hash.slice(1);
+      const section = Object.hasOwn(sections, hash) ? sections[hash] : "results";
+      location.replace(`index.html#${section}`);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#results"></noscript>
+</head>
+<body>
+  <p>All results are now on the project page. <a href="index.html#results">View RobotZero results</a>.</p>
+</body>
+</html>

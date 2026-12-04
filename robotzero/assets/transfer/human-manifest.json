@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "renderRevision": "heat-dark42",
+  "dataset": "HOT3D",
+  "fps": 15,
+  "duration": 5,
+  "width": 480,
+  "height": 480,
+  "clips": [
+    {
+      "id": "clip-001989",
+      "sourceId": "clip-001989",
+      "label": "Kitchen utensils",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 3.0667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 181.75,
+        "peakContactVertices": 195,
+        "meanPatchPoints": 543.97,
+        "peakPatchPoints": 590,
+        "objects": [
+          {
+            "name": "spatula_red",
+            "handFrames": 150
+          },
+          {
+            "name": "potato_masher",
+            "handFrames": 150
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-001989/rgb.mp4",
+          "poster": "assets/transfer/human/clip-001989/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-001989/normal.mp4",
+          "poster": "assets/transfer/human/clip-001989/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-001989/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-001989/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-001989/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-001989/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002059",
+      "sourceId": "clip-002059",
+      "label": "Coffee pot",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 2.3333,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 130.12,
+        "peakContactVertices": 190,
+        "meanPatchPoints": 304.49,
+        "peakPatchPoints": 484,
+        "objects": [
+          {
+            "name": "coffee_pot",
+            "handFrames": 214
+          },
+          {
+            "name": "puzzle_toy",
+            "handFrames": 4
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002059/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002059/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002059/normal.mp4",
+          "poster": "assets/transfer/human/clip-002059/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002059/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002059/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002059/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002059/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002399",
+      "sourceId": "clip-002399",
+      "label": "Mug",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 0.2667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 106.91,
+        "peakContactVertices": 168,
+        "meanPatchPoints": 423.77,
+        "peakPatchPoints": 794,
+        "objects": [
+          {
+            "name": "mug_white",
+            "handFrames": 267
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002399/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002399/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002399/normal.mp4",
+          "poster": "assets/transfer/human/clip-002399/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002399/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002399/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002399/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002399/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002809",
+      "sourceId": "clip-002809",
+      "label": "Flask",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 3.0667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 142.85,
+        "peakContactVertices": 232,
+        "meanPatchPoints": 361.97,
+        "peakPatchPoints": 621,
+        "objects": [
+          {
+            "name": "flask",
+            "handFrames": 200
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002809/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002809/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002809/normal.mp4",
+          "poster": "assets/transfer/human/clip-002809/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002809/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002809/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002809/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002809/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002879",
+      "sourceId": "clip-002879",
+      "label": "Dumbbell",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 2.8667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 194.29,
+        "peakContactVertices": 250,
+        "meanPatchPoints": 591.91,
+        "peakPatchPoints": 688,
+        "objects": [
+          {
+            "name": "dumbbell_5lb",
+            "handFrames": 182
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002879/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002879/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002879/normal.mp4",
+          "poster": "assets/transfer/human/clip-002879/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002879/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002879/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002879/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002879/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002969",
+      "sourceId": "clip-002969",
+      "label": "Keyboard",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 2.2,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 181.86,
+        "peakContactVertices": 199,
+        "meanPatchPoints": 751.71,
+        "peakPatchPoints": 816,
+        "objects": [
+          {
+            "name": "keyboard",
+            "handFrames": 300
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002969/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002969/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002969/normal.mp4",
+          "poster": "assets/transfer/human/clip-002969/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002969/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002969/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002969/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002969/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-003079",
+      "sourceId": "clip-003079",
+      "label": "Milk carton",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 4.8667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 134.78,
+        "peakContactVertices": 166,
+        "meanPatchPoints": 396.35,
+        "peakPatchPoints": 465,
+        "objects": [
+          {
+            "name": "carton_milk",
+            "handFrames": 284
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-003079/rgb.mp4",
+          "poster": "assets/transfer/human/clip-003079/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-003079/normal.mp4",
+          "poster": "assets/transfer/human/clip-003079/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-003079/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-003079/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-003079/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-003079/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-003129",
+      "sourceId": "clip-003129",
+      "label": "Mustard bottle",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 3.5333,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 147.71,
+        "peakContactVertices": 167,
+        "meanPatchPoints": 507.03,
+        "peakPatchPoints": 595,
+        "objects": [
+          {
+            "name": "bottle_mustard",
+            "handFrames": 150
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-003129/rgb.mp4",
+          "poster": "assets/transfer/human/clip-003129/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-003129/normal.mp4",
+          "poster": "assets/transfer/human/clip-003129/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-003129/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-003129/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-003129/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-003129/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002629",
+      "sourceId": "clip-002629",
+      "label": "Vase and mug",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 3.6667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 189.59,
+        "peakContactVertices": 249,
+        "meanPatchPoints": 461.37,
+        "peakPatchPoints": 589,
+        "objects": [
+          {
+            "name": "vase",
+            "handFrames": 150
+          },
+          {
+            "name": "mug_patterned",
+            "handFrames": 145
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002629/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002629/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002629/normal.mp4",
+          "poster": "assets/transfer/human/clip-002629/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002629/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002629/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002629/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002629/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002219",
+      "sourceId": "clip-002219",
+      "label": "Plate and sauce can",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 2.6,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 166.99,
+        "peakContactVertices": 208,
+        "meanPatchPoints": 596.23,
+        "peakPatchPoints": 751,
+        "objects": [
+          {
+            "name": "plate_bamboo",
+            "handFrames": 153
+          },
+          {
+            "name": "can_tomato_sauce",
+            "handFrames": 116
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002219/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002219/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002219/normal.mp4",
+          "poster": "assets/transfer/human/clip-002219/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002219/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002219/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002219/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002219/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002679",
+      "sourceId": "clip-002679",
+      "label": "Dinosaur toy",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 2.2,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 135.82,
+        "peakContactVertices": 148,
+        "meanPatchPoints": 319.05,
+        "peakPatchPoints": 354,
+        "objects": [
+          {
+            "name": "dino_toy",
+            "handFrames": 150
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002679/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002679/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002679/normal.mp4",
+          "poster": "assets/transfer/human/clip-002679/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002679/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002679/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002679/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002679/contact_heat-dark42.jpg"
+        }
+      }
+    },
+    {
+      "id": "clip-002389",
+      "sourceId": "clip-002389",
+      "label": "Barbecue sauce bottle",
+      "start": 0,
+      "duration": 5,
+      "fps": 15,
+      "posterTime": 4.0667,
+      "contactStats": {
+        "contactFrameFraction": 1.0,
+        "contactFrames": 150,
+        "totalFrames": 150,
+        "meanContactVertices": 84.93,
+        "peakContactVertices": 129,
+        "meanPatchPoints": 377.03,
+        "peakPatchPoints": 549,
+        "objects": [
+          {
+            "name": "bottle_bbq",
+            "handFrames": 265
+          }
+        ]
+      },
+      "variants": {
+        "rgb": {
+          "src": "assets/transfer/human/clip-002389/rgb.mp4",
+          "poster": "assets/transfer/human/clip-002389/rgb.jpg"
+        },
+        "normal": {
+          "src": "assets/transfer/human/clip-002389/normal.mp4",
+          "poster": "assets/transfer/human/clip-002389/normal.jpg"
+        },
+        "hand_contact": {
+          "src": "assets/transfer/human/clip-002389/hand_contact.mp4",
+          "poster": "assets/transfer/human/clip-002389/hand_contact.jpg"
+        },
+        "contact_heat": {
+          "src": "assets/transfer/human/clip-002389/contact_heat-dark42.mp4",
+          "poster": "assets/transfer/human/clip-002389/contact_heat-dark42.jpg"
+        }
+      }
+    }
+  ]
+}

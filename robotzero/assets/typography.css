@@ -1,0 +1,12 @@
+@font-face {
+  font-family: "RobotZero Text";
+  src: url("fonts/robotzero-text-vf.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --content-font: "RobotZero Text", "Noto Sans", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

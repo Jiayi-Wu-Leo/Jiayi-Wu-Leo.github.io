@@ -1,0 +1,143 @@
+/* Figure 5: policy ranks and paired real/predicted task-progress distributions. */
+.research-story #policy-evaluation {
+  --pe-real: var(--theme-muted);
+  --pe-predicted: var(--core-blue);
+}
+.research-story #policy-evaluation .pe-panel { position: relative; min-width: 0; margin: 0; }
+.research-story #policy-evaluation .pe-panel-header {
+  margin-bottom: 24px;
+}
+.research-story #policy-evaluation .pe-panel-header h4 {
+  max-width: 360px; margin: 0; color: var(--theme-text);
+  font-size: clamp(22px, 2.2vw, 26px); font-weight: 550;
+  line-height: 1.25; letter-spacing: -.035em; text-wrap: balance;
+}
+.research-story #policy-evaluation .pe-metric-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; min-height: 68px; margin-bottom: 14px;
+}
+.research-story #policy-evaluation .pe-stat {
+  flex: 0 0 auto; display: grid; gap: 3px; margin: 0;
+  color: var(--core-violet);
+}
+.research-story #policy-evaluation .pe-stat strong {
+  font-size: clamp(30px, 3.1vw, 42px); line-height: 1; font-weight: 550;
+  letter-spacing: -.065em; font-variant-numeric: tabular-nums;
+}
+.research-story #policy-evaluation .pe-stat span {
+  color: var(--theme-muted); font-size: 11px; line-height: 1.5; letter-spacing: .01em;
+}
+.research-story #policy-evaluation .pe-stat-progress { color: var(--core-blue); }
+.research-story #policy-evaluation .pe-plot { width: 100%; min-width: 0; }
+.research-story #policy-evaluation .pe-plot > svg {
+  display: block; width: 100%; height: auto; overflow: visible; font-family: inherit;
+}
+.research-story #policy-evaluation .pe-axis { fill: var(--theme-muted); font-size: 11px; }
+.research-story #policy-evaluation .pe-axis-title {
+  fill: var(--theme-secondary); font-size: 11px; font-weight: 500;
+}
+.research-story #policy-evaluation .pe-grid {
+  stroke: var(--theme-border); stroke-width: 1; stroke-dasharray: 2 5;
+}
+.research-story #policy-evaluation .pe-rank-group {
+  color: var(--core-violet);
+}
+.research-story #policy-evaluation .pe-rank-grid {
+  stroke: var(--theme-border); stroke-width: 1; opacity: .45;
+}
+.research-story #policy-evaluation .pe-rank-axis {
+  fill: none; stroke: var(--theme-border); stroke-width: 1;
+}
+.research-story #policy-evaluation .pe-rank-guide {
+  fill: none; stroke: var(--core-violet); stroke-width: 1.5;
+  stroke-dasharray: 4 6; opacity: .35;
+}
+.research-story #policy-evaluation .pe-rank-dot {
+  fill: currentColor; stroke: var(--theme-page); stroke-width: 2;
+}
+.research-story #policy-evaluation .pe-rank-label {
+  fill: var(--theme-secondary); font-size: 10.5px; font-weight: 500;
+  paint-order: stroke; stroke: var(--theme-page); stroke-width: 3px; stroke-linejoin: round;
+}
+.research-story #policy-evaluation .pe-real-violin {
+  fill: var(--pe-real); fill-opacity: .14; stroke: var(--pe-real); stroke-opacity: .45; stroke-width: 1;
+}
+.research-story #policy-evaluation .pe-predicted-violin {
+  fill: var(--pe-predicted); fill-opacity: .16; stroke: var(--pe-predicted); stroke-opacity: .55; stroke-width: 1;
+}
+.research-story #policy-evaluation .pe-window circle {
+  --pe-mark-opacity: .65;
+  stroke: var(--theme-page); stroke-width: .7; opacity: var(--pe-mark-opacity);
+}
+.research-story #policy-evaluation .pe-real-dot { fill: var(--pe-real); }
+.research-story #policy-evaluation .pe-predicted-dot { fill: var(--pe-predicted); }
+.research-story #policy-evaluation :is(.pe-mean, .pe-mean-key) {
+  stroke: var(--theme-text); stroke-width: 2.4; stroke-linecap: round; pointer-events: none;
+}
+.research-story #policy-evaluation .pe-mean-label {
+  fill: var(--theme-secondary); font-size: 11px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.research-story #policy-evaluation .pe-task-name {
+  fill: var(--theme-secondary); font-size: 11px; text-anchor: middle;
+}
+.research-story #policy-evaluation .pe-task-count {
+  fill: var(--theme-muted); font-size: 10px; text-anchor: middle;
+}
+.research-story #policy-evaluation .pe-detail {
+  margin: 13px 0 0; color: var(--theme-muted); font-size: 12px; line-height: 1.6;
+}
+.research-story #policy-evaluation .pe-data {
+  margin-top: 24px; padding-block: 12px; border-top: 1px solid var(--theme-border); color: var(--theme-secondary);
+}
+.research-story #policy-evaluation .pe-data[hidden] { display: none; }
+.research-story #policy-evaluation .pe-data > p {
+  max-width: 850px; margin: 16px 0; color: var(--theme-muted); font-size: 12px; line-height: 1.7;
+}
+.research-story #policy-evaluation .pe-data-tables {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; overflow-x: auto;
+}
+.research-story #policy-evaluation .pe-data table {
+  width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.research-story #policy-evaluation .pe-data table caption {
+  padding-bottom: 10px; color: var(--theme-text); font-weight: 500; text-align: left;
+}
+.research-story #policy-evaluation .pe-data :is(th, td) {
+  padding: 7px 6px; border-bottom: 1px solid var(--theme-border); font-weight: 400;
+}
+.research-story #policy-evaluation .pe-data thead th { color: var(--theme-muted); }
+.research-story #policy-evaluation .pe-plot.pe-pending :is(.pe-enter-mark, .pe-progress-real, .pe-progress-predicted) {
+  opacity: 0;
+}
+.research-story #policy-evaluation #pe-rank-plot.pe-animating .pe-enter-mark {
+  animation: pe-mark-reveal .8s ease both; animation-delay: var(--pe-delay, 0ms);
+}
+.research-story #policy-evaluation #pe-progress-plot.pe-animating .pe-progress-real {
+  animation: pe-progress-reveal .7s ease both;
+}
+.research-story #policy-evaluation #pe-progress-plot.pe-animating .pe-progress-predicted {
+  animation: pe-progress-reveal .8s ease 1.35s both;
+}
+@keyframes pe-mark-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pe-progress-reveal {
+  from { opacity: 0; }
+  to { opacity: var(--pe-mark-opacity, 1); }
+}
+@media (max-width: 760px) {
+  .research-story #policy-evaluation .pe-data-tables { grid-template-columns: minmax(0, 1fr); }
+  .research-story #policy-evaluation .pe-panel-header { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-story #policy-evaluation .pe-plot:is(.pe-pending, .pe-animating) :is(.pe-enter-mark, .pe-progress-real, .pe-progress-predicted) {
+    animation: none !important; opacity: var(--pe-mark-opacity, 1);
+  }
+}
+@media print {
+  .research-story #policy-evaluation .pe-plot:is(.pe-pending, .pe-animating) :is(.pe-enter-mark, .pe-progress-real, .pe-progress-predicted) {
+    animation: none !important; opacity: var(--pe-mark-opacity, 1);
+  }
+}

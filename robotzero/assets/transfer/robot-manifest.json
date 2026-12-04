@@ -1,0 +1,722 @@
+[
+  {
+    "id": "xarm_robotiq-015",
+    "group": "xarm_robotiq",
+    "clip": "015",
+    "label": "xArm6 + Robotiq",
+    "dataset": "HRDexDB",
+    "action": "Watering can manipulation",
+    "src": "videos/xarm_robotiq/015/ours.mp4",
+    "poster": "assets/transfer/robot/xarm_robotiq-015/rgb.jpg",
+    "contactSrc": "videos/xarm_robotiq/015/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/xarm_robotiq-015/contact.jpg",
+    "controlSrc": "videos/xarm_robotiq/015/control.mp4",
+    "controlPoster": "assets/posters/xarm_robotiq/015/control.jpg",
+    "aspect": "2048/1514",
+    "duration": 4.033871,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.429
+      ],
+      "yellowHeatPixelFractions": [
+        0.019256,
+        0.032498,
+        0.016552,
+        0.013983
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "Two bright contact regions remain localized to the gripper jaws around the watering-can handle through all four sampled times."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/xarm_robotiq-015/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/xarm_robotiq-015/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/xarm_robotiq/015/ours.mp4",
+      "actionSource": "videos/xarm_robotiq/015/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 266,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "xarm_allegro-001",
+    "group": "xarm_allegro",
+    "clip": "001",
+    "label": "xArm6 + Allegro",
+    "dataset": "HRDexDB",
+    "action": "Container grasping",
+    "src": "videos/xarm_allegro/001/ours.mp4",
+    "poster": "assets/transfer/robot/xarm_allegro-001/rgb.jpg",
+    "contactSrc": "videos/xarm_allegro/001/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/xarm_allegro-001/contact.jpg",
+    "controlSrc": "videos/xarm_allegro/001/control.mp4",
+    "controlPoster": "assets/posters/xarm_allegro/001/control.jpg",
+    "aspect": "2048/1514",
+    "duration": 4.036664,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.404,
+        1.413,
+        2.422,
+        3.431
+      ],
+      "yellowHeatPixelFractions": [
+        0.0,
+        0.005033,
+        0.020614,
+        0.02381
+      ],
+      "visiblyContactPositiveSamples": 3,
+      "sampleCount": 4,
+      "note": "The hand approaches a blue container; bright opposing fingertip contact regions appear by the second sample and enlarge during the grasp."
+    },
+    "posterTimeSeconds": 2.422,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.422,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/xarm_allegro-001/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/xarm_allegro-001/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/xarm_allegro/001/ours.mp4",
+      "actionSource": "videos/xarm_allegro/001/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 266,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "xarm_inspire-006",
+    "group": "xarm_inspire",
+    "clip": "006",
+    "label": "xArm6 + Inspire",
+    "dataset": "HRDexDB",
+    "action": "Bowl manipulation",
+    "src": "videos/xarm_inspire/006/ours.mp4",
+    "poster": "assets/transfer/robot/xarm_inspire-006/rgb.jpg",
+    "contactSrc": "videos/xarm_inspire/006/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/xarm_inspire-006/contact.jpg",
+    "controlSrc": "videos/xarm_inspire/006/control.mp4",
+    "controlPoster": "assets/posters/xarm_inspire/006/control.jpg",
+    "aspect": "2048/1514",
+    "duration": 4.005903,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.401,
+        1.402,
+        2.404,
+        3.405
+      ],
+      "yellowHeatPixelFractions": [
+        0.01721,
+        0.020416,
+        0.015027,
+        0.013043
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "A broad bright contact region follows the fingers holding the wooden bowl rim throughout the sampled motion."
+    },
+    "posterTimeSeconds": 2.404,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.404,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/xarm_inspire-006/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/xarm_inspire-006/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/xarm_inspire/006/ours.mp4",
+      "actionSource": "videos/xarm_inspire/006/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 266,
+      "fps": 15,
+      "frames": 60,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "vega_sharpa-001",
+    "group": "vega_sharpa",
+    "clip": "001",
+    "label": "Vega-1 + Sharpa",
+    "dataset": "T-Rex",
+    "action": "Bimanual cloth manipulation",
+    "src": "videos/vega_sharpa/001/ours.mp4",
+    "poster": "assets/transfer/robot/vega_sharpa-001/rgb.jpg",
+    "contactSrc": "videos/vega_sharpa/001/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/vega_sharpa-001/contact.jpg",
+    "controlSrc": "videos/vega_sharpa/001/control.mp4",
+    "controlPoster": "assets/posters/vega_sharpa/001/control.jpg",
+    "aspect": "624/360",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.0043,
+        0.007826,
+        0.004621,
+        0.004554
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "Contact heat starts at the right grasp and then appears at both cloth grasp points as the two hands lift the fabric."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/vega_sharpa-001/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/vega_sharpa-001/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/vega_sharpa/001/ours.mp4",
+      "actionSource": "videos/vega_sharpa/001/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 60,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "franka_tri-003",
+    "group": "franka_tri",
+    "clip": "003",
+    "label": "Franka + Tri-gripper",
+    "dataset": "Real-world data",
+    "action": "Placing an orange in a bag",
+    "src": "videos/franka_tri/003/ours.mp4",
+    "poster": "assets/transfer/robot/franka_tri-003/rgb.jpg",
+    "contactSrc": "videos/franka_tri/003/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/franka_tri-003/contact.jpg",
+    "controlSrc": "videos/franka_tri/003/control.mp4",
+    "controlPoster": "assets/posters/franka_tri/003/control.jpg",
+    "aspect": "832/480",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.004113,
+        0.003032,
+        0.005502,
+        0.0
+      ],
+      "visiblyContactPositiveSamples": 3,
+      "sampleCount": 4,
+      "note": "Contact heat follows the orange during transport to the bag in three samples, then disappears after release in the final sample."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/franka_tri-003/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/franka_tri-003/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/franka_tri/003/ours.mp4",
+      "actionSource": "videos/franka_tri/003/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "franka_robotiq-006",
+    "group": "franka_robotiq",
+    "clip": "006",
+    "label": "Franka + Robotiq",
+    "dataset": "DROID",
+    "action": "Bowl manipulation",
+    "src": "videos/franka_robotiq/006/ours.mp4",
+    "poster": "assets/transfer/robot/franka_robotiq-006/rgb.jpg",
+    "contactSrc": "videos/franka_robotiq/006/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/franka_robotiq-006/contact.jpg",
+    "controlSrc": "videos/franka_robotiq/006/control.mp4",
+    "controlPoster": "assets/posters/franka_robotiq/006/control.jpg",
+    "aspect": "1248/720",
+    "duration": 4.066667,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.407,
+        1.423,
+        2.44,
+        3.457
+      ],
+      "yellowHeatPixelFractions": [
+        0.002618,
+        0.003005,
+        0.004647,
+        0.006157
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "A distinct bright grasp contact follows the small bowl as the gripper moves it above a plate on the kitchen counter."
+    },
+    "posterTimeSeconds": 2.44,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.44,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/franka_robotiq-006/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/franka_robotiq-006/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.466667,
+    "actionProvenance": {
+      "rgbSource": "videos/franka_robotiq/006/ours.mp4",
+      "actionSource": "videos/franka_robotiq/006/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 37,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "g1_inspire-001",
+    "group": "g1_inspire",
+    "clip": "001",
+    "label": "Unitree G1 + Inspire",
+    "dataset": "Xp-Teleop",
+    "action": "Cup manipulation",
+    "src": "videos/g1_inspire/001/ours.mp4",
+    "poster": "assets/transfer/robot/g1_inspire-001/rgb.jpg",
+    "contactSrc": "videos/g1_inspire/001/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/g1_inspire-001/contact.jpg",
+    "controlSrc": "videos/g1_inspire/001/control.mp4",
+    "controlPoster": "assets/posters/g1_inspire/001/control.jpg",
+    "aspect": "1248/720",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.014223,
+        0.014009,
+        0.016466,
+        0.018296
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "A large persistent contact region follows the left hand holding and tilting the pink cup over a pot."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/g1_inspire-001/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/g1_inspire-001/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/g1_inspire/001/ours.mp4",
+      "actionSource": "videos/g1_inspire/001/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "vega_sharpa-007",
+    "group": "vega_sharpa",
+    "clip": "007",
+    "label": "Vega-1 + Sharpa",
+    "dataset": "T-Rex",
+    "action": "Bimanual tabletop interaction",
+    "src": "videos/vega_sharpa/007/ours.mp4",
+    "poster": "assets/transfer/robot/vega_sharpa-007/rgb.jpg",
+    "contactSrc": "videos/vega_sharpa/007/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/vega_sharpa-007/contact.jpg",
+    "controlSrc": "videos/vega_sharpa/007/control.mp4",
+    "controlPoster": "assets/posters/vega_sharpa/007/control.jpg",
+    "aspect": "624/360",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.007078,
+        0.006477,
+        0.005382,
+        0.006157
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "Two separate bright contact regions remain visible near the hands and tabletop objects throughout the sampled clip."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/vega_sharpa-007/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/vega_sharpa-007/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/vega_sharpa/007/ours.mp4",
+      "actionSource": "videos/vega_sharpa/007/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "xarm_robotiq-023",
+    "group": "xarm_robotiq",
+    "clip": "023",
+    "label": "xArm6 + Robotiq",
+    "dataset": "HRDexDB",
+    "action": "Pan manipulation",
+    "src": "videos/xarm_robotiq/023/ours.mp4",
+    "poster": "assets/transfer/robot/xarm_robotiq-023/rgb.jpg",
+    "contactSrc": "videos/xarm_robotiq/023/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/xarm_robotiq-023/contact.jpg",
+    "controlSrc": "videos/xarm_robotiq/023/control.mp4",
+    "controlPoster": "assets/posters/xarm_robotiq/023/control.jpg",
+    "aspect": "2048/1514",
+    "duration": 4.036159,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.404,
+        1.413,
+        2.422,
+        3.431
+      ],
+      "yellowHeatPixelFractions": [
+        0.008668,
+        0.010349,
+        0.008198,
+        0.009419
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "Bright heat remains localized to the fingers grasping the pan handle in all four decoded samples."
+    },
+    "posterTimeSeconds": 2.422,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.422,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/xarm_robotiq-023/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/xarm_robotiq-023/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/xarm_robotiq/023/ours.mp4",
+      "actionSource": "videos/xarm_robotiq/023/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 266,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "vega_sharpa-009",
+    "group": "vega_sharpa",
+    "clip": "009",
+    "label": "Vega-1 + Sharpa",
+    "dataset": "T-Rex",
+    "action": "Tabletop object manipulation",
+    "src": "videos/vega_sharpa/009/ours.mp4",
+    "poster": "assets/transfer/robot/vega_sharpa-009/rgb.jpg",
+    "contactSrc": "videos/vega_sharpa/009/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/vega_sharpa-009/contact.jpg",
+    "controlSrc": "videos/vega_sharpa/009/control.mp4",
+    "controlPoster": "assets/posters/vega_sharpa/009/control.jpg",
+    "aspect": "624/360",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.003766,
+        0.003993,
+        0.003926,
+        0.004594
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "A bright contact region follows the right hand at the object through all four decoded samples."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/vega_sharpa-009/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/vega_sharpa-009/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/vega_sharpa/009/ours.mp4",
+      "actionSource": "videos/vega_sharpa/009/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "franka_robotiq-021",
+    "group": "franka_robotiq",
+    "clip": "021",
+    "label": "Franka + Robotiq",
+    "dataset": "DROID",
+    "action": "Tabletop object grasping",
+    "src": "videos/franka_robotiq/021/ours.mp4",
+    "poster": "assets/transfer/robot/franka_robotiq-021/rgb.jpg",
+    "contactSrc": "videos/franka_robotiq/021/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/franka_robotiq-021/contact.jpg",
+    "controlSrc": "videos/franka_robotiq/021/control.mp4",
+    "controlPoster": "assets/posters/franka_robotiq/021/control.jpg",
+    "aspect": "1248/720",
+    "duration": 4.066667,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.407,
+        1.423,
+        2.44,
+        3.457
+      ],
+      "yellowHeatPixelFractions": [
+        0.003793,
+        0.003713,
+        0.005048,
+        0.000962
+      ],
+      "visiblyContactPositiveSamples": 4,
+      "sampleCount": 4,
+      "note": "Heat remains localized beneath the gripper over the patterned table in all four samples; it becomes smaller at the last sample."
+    },
+    "posterTimeSeconds": 2.44,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.44,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/franka_robotiq-021/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/franka_robotiq-021/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.466667,
+    "actionProvenance": {
+      "rgbSource": "videos/franka_robotiq/021/ours.mp4",
+      "actionSource": "videos/franka_robotiq/021/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 37,
+      "originalMediaModified": false
+    }
+  },
+  {
+    "id": "g1_inspire-003",
+    "group": "g1_inspire",
+    "clip": "003",
+    "label": "Unitree G1 + Inspire",
+    "dataset": "Xp-Teleop",
+    "action": "Kitchen utensil manipulation",
+    "src": "videos/g1_inspire/003/ours.mp4",
+    "poster": "assets/transfer/robot/g1_inspire-003/rgb.jpg",
+    "contactSrc": "videos/g1_inspire/003/ours_contact.mp4",
+    "contactPoster": "assets/transfer/robot/g1_inspire-003/contact.jpg",
+    "controlSrc": "videos/g1_inspire/003/control.mp4",
+    "controlPoster": "assets/posters/g1_inspire/003/control.jpg",
+    "aspect": "1248/720",
+    "duration": 4.033333,
+    "contactComposition": "full-rgb-with-contact-overlay",
+    "contactEvidence": {
+      "method": "Visual review of decoded ours_contact.mp4 frames at 10%, 35%, 60%, and 85% of duration.",
+      "sampledSeconds": [
+        0.403,
+        1.412,
+        2.42,
+        3.428
+      ],
+      "yellowHeatPixelFractions": [
+        0.0,
+        0.0,
+        0.002163,
+        0.000908
+      ],
+      "visiblyContactPositiveSamples": 2,
+      "sampleCount": 4,
+      "note": "The right hand approaches the kitchen object, then shows a localized bright contact region at the 60% and 85% samples."
+    },
+    "posterTimeSeconds": 2.42,
+    "posterProvenance": {
+      "method": "Single-thread native FFmpeg extraction from the paired original RGB and contact videos using the same requested timestamp.",
+      "requestedTimeSeconds": 2.42,
+      "samplingPosition": "Third contact-review sample (60% of contact-video duration).",
+      "maxWidth": 480,
+      "originalGalleryPostersModified": false
+    },
+    "actionSrc": "assets/transfer/robot/g1_inspire-003/action-overlay-v1.mp4",
+    "actionPoster": "assets/transfer/robot/g1_inspire-003/action-overlay-v1.jpg",
+    "actionRenderRevision": "action-v1",
+    "actionComposition": "full-rgb-with-masked-action-input",
+    "actionPosterTimeSeconds": 2.4,
+    "actionProvenance": {
+      "rgbSource": "videos/g1_inspire/003/ours.mp4",
+      "actionSource": "videos/g1_inspire/003/control.mp4",
+      "mask": "0.92 * clamp((max(R,G,B) - 12) / 18, 0, 1)",
+      "timeline": "Shared fps=15:start_time=0:round=near sampling; no duration stretching.",
+      "width": 360,
+      "height": 208,
+      "fps": 15,
+      "frames": 61,
+      "posterFrame": 36,
+      "originalMediaModified": false
+    }
+  }
+]

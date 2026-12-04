@@ -1,0 +1,296 @@
+/* Theme the page chrome and wordmarks; scientific media retain their colors. */
+:root {
+  color-scheme: light;
+  --theme-page: #ffffff;
+  --theme-surface: #f5f6fb;
+  --theme-raised: #ffffff;
+  --theme-text: #171923;
+  --theme-secondary: #4b5265;
+  --theme-muted: #697080;
+  --theme-accent: #4f46e5;
+  --theme-accent-text: #3730a3;
+  --theme-accent-ink: #ffffff;
+  --theme-hover: #eef0ff;
+  --theme-border: #e1e4ee;
+  --theme-control-border: #bfc5ee;
+  --theme-dock-surface: rgba(255, 255, 255, .94);
+  --theme-cover-control-surface: rgba(255, 255, 255, .9);
+  --theme-cover-control-ink: #171923;
+  --theme-cover-control-border: rgba(255, 255, 255, .75);
+  --theme-cover-control-hover: rgba(238, 240, 255, .98);
+  --core-blue: #2563eb;
+  --core-violet: #7c3aed;
+  --core-orange: #b45309;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-robot-red: 255;
+  --brand-robot-green: 255;
+  --brand-robot-blue: 255;
+  --theme-page: #10131d;
+  --theme-surface: #191e2c;
+  --theme-raised: #22293b;
+  --theme-text: #eef0f8;
+  --theme-secondary: #c3cadc;
+  --theme-muted: #aeb7cc;
+  --theme-accent: #bbc4ff;
+  --theme-accent-text: #d2d8ff;
+  --theme-accent-ink: #171c2b;
+  --theme-hover: #2b3350;
+  --theme-border: #343e55;
+  --theme-control-border: #687391;
+  --theme-dock-surface: rgba(25, 30, 44, .94);
+  --theme-cover-control-surface: rgba(22, 25, 43, .62);
+  --theme-cover-control-ink: #f3f4ff;
+  --theme-cover-control-border: rgba(231, 235, 255, .55);
+  --theme-cover-control-hover: rgba(63, 66, 103, .8);
+  --core-blue: #8cbcff;
+  --core-violet: #c4a5ff;
+  --core-orange: #ffc18a;
+
+  /* Existing project and gallery components already use these semantic tokens. */
+  --paper: var(--theme-page);
+  --white: var(--theme-surface);
+  --ink: var(--theme-text);
+  --muted: var(--theme-muted);
+  --mut: var(--theme-muted);
+  --accent: var(--theme-accent);
+  --accent-dark: var(--theme-accent-text);
+  --pale: var(--theme-hover);
+  --line: var(--theme-border);
+  --ours: var(--theme-accent);
+}
+
+html[data-theme="dark"] :is(.project-page, .results-page) {
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+/* Cover controls follow the theme while the video and headline keep their colors. */
+.project-page .transfer-intro .button {
+  color: var(--theme-cover-control-ink);
+  background: var(--theme-cover-control-surface);
+  border-color: var(--theme-cover-control-border);
+}
+
+.project-page .transfer-intro .button:hover {
+  background: var(--theme-cover-control-hover);
+  border-color: var(--theme-accent);
+}
+
+.project-page .transfer-intro .button.primary,
+.project-page .transfer-intro .button.primary:hover {
+  color: #222344;
+  background: var(--brand-zero);
+  border-color: var(--brand-zero);
+}
+
+.project-page .transfer-intro .button:focus-visible {
+  outline-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .project-page .button .resource-icon-github {
+  filter: brightness(0) invert(1);
+}
+
+/* These are unloaded-video surfaces, not a tint or filter on the media. */
+.project-page .contact-video,
+.results-page figure > video {
+  background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .project-page .skip-link {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+}
+
+html[data-theme="dark"] .project-page .project-intro :is(.authors, .author-row a),
+html[data-theme="dark"] .project-page .abstract-copy {
+  color: var(--theme-secondary);
+}
+
+html[data-theme="dark"] .project-page .project-intro .author-row a:hover {
+  color: var(--theme-accent);
+}
+
+/* The official UMD mark has dark lettering; keep its own small paper surface. */
+html[data-theme="dark"] .project-page .project-intro .affiliation-mark {
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 0 8px #ffffff;
+}
+
+html[data-theme="dark"] .project-page :is(.method, .citation) {
+  background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .project-page :is(.experiment, .citation pre) {
+  color: var(--theme-secondary);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .project-page .experiment :is(h3, .icon-button) {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .project-page .citation pre {
+  background: var(--theme-page);
+}
+
+html[data-theme="dark"] .project-page .method-figure {
+  background: var(--theme-page);
+  border-color: var(--theme-border);
+}
+
+/* Preserve white-backed paper figures without tinting or inverting the image. */
+html[data-theme="dark"] .project-page .method-figure > a {
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .project-page .method-figure figcaption {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .project-page .project-intro .button,
+html[data-theme="dark"] .project-page :is(select, .icon-button, .small-button) {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .project-page .project-intro .button:hover,
+html[data-theme="dark"] .project-page :is(.icon-button, .small-button):hover {
+  background: var(--theme-hover);
+  border-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .project-page .group-button {
+  color: var(--theme-secondary);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .project-page .group-button[aria-pressed="true"] {
+  color: var(--theme-accent-ink);
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .project-page .project-intro .button.primary,
+html[data-theme="dark"] .project-page .project-intro .button.primary:hover {
+  color: #222344;
+  background: var(--brand-zero);
+  border-color: var(--brand-zero);
+}
+
+html[data-theme="dark"] .project-page .small-button[aria-pressed="true"] {
+  color: var(--theme-accent-text);
+  background: var(--theme-hover);
+  border-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .project-page .experiment-controls {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .project-page :is(.preview-window, .media-window) {
+  background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .project-page :is(.showcase-card, .result-tile) figcaption {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .project-page .showcase-card figcaption strong {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .project-page .result-tile.is-ours figcaption {
+  color: var(--theme-accent);
+}
+
+/* The full gallery has its own legacy styles and needs explicit surface rules. */
+html[data-theme="dark"] .results-page .results-topbar {
+  background: rgba(16, 19, 29, .97);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .results-page > nav {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .results-page nav a {
+  color: var(--theme-secondary);
+}
+
+html[data-theme="dark"] .results-page nav a:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+}
+
+html[data-theme="dark"] .results-page nav a.on {
+  color: var(--theme-accent-text);
+  background: var(--theme-hover);
+  border-left-color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .results-page :is(nav .nt, nav a .n, h2 .n, .v) {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .results-page :is(p.d, figcaption, .tiles figcaption) {
+  color: var(--theme-secondary);
+}
+
+html[data-theme="dark"] .results-page .tiles :is(figure.inp, figure.inp1) figcaption {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .results-page .tiles figure.inp {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .results-page .vb {
+  background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .results-page .tiles figure.ours .vb {
+  box-shadow: 0 0 0 2px var(--theme-page), 0 4px 18px rgba(114, 126, 214, .2);
+}
+
+html[data-theme="dark"] .results-page .tiles figure.ours figcaption {
+  color: var(--theme-accent-ink);
+  background: var(--theme-accent);
+}
+
+html[data-theme="dark"] .results-page .v.ok {
+  color: var(--theme-accent);
+}
+
+html[data-theme="dark"] .results-page .v.bad {
+  color: #ffb1b7;
+}
+
+html[data-theme="dark"] .results-page .tiles figure.ours figcaption :is(.v, .v.ok, .v.bad) {
+  color: #272d4c;
+}
+
+html[data-theme="dark"] .results-page .results-playback {
+  color: var(--theme-accent-text);
+  background: var(--theme-raised);
+  border-color: var(--theme-control-border);
+}
+
+html[data-theme="dark"] .results-page .results-playback:hover {
+  background: var(--theme-hover);
+}
+
+html[data-theme="dark"] .results-page :is(.results-home, .results-playback, figure.ours[role="button"]):focus-visible {
+  outline-color: var(--theme-accent);
+}
