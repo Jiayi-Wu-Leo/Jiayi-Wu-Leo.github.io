@@ -1,0 +1,11 @@
+{
+  "normal": "normal.mp4",
+  "id_code": "id_code.mp4",
+  "appearance_canvas": "appearance_canvas.png",
+  "id_canvas": "id_canvas.png",
+  "background": [
+    "background/0.png"
+  ],
+  "prompt": "A slim adult with short platinum-blonde hair sits cross-legged on grass in fitted black long-sleeve athletic top and dark patterned leggings with black trainers. Over-ear black headphones and a black pleated face mask cover the lower face; only eyes and brows read — eyes drift closed, gaze lowered, calm and inward, mouth hidden and not visibly speaking. Both hands rise to adjust the headphones, then settle palms-down on the knees. A lime-green plastic sport bottle with a black cap stands upright at their right hip. An open sloping park meadow of patchy spring grass with bare earth and dry leaves. Behind rises a wooded hillside of leafless grey-brown trunks, dense and defocused. At left a pale asphalt path curves away over the crest, with bright overcast sky glimpsed between trees. Flat daylight, cold overcast weather. Medium-wide static-feeling frame, subject placed right of centre with the meadow open to the left, roughly a 50mm normal-to-short-tele look with shallow depth so the treeline softens. The camera creeps in gradually over the shot, a slow steady push that enlarges the figure and lets the trunks slide outward past frame edges, holding level height and never tilting. The seated body presses into the turf, hip and shin flattening blades, the bottle's base resting on the same ground plane; shadows are diffuse and nearly absent under the overcast, so contact reads by compression rather than cast shade. Soft even light matches the grey sky on skin and dark fabric. Eyeline and scale sit consistently below the hill crest, with the treeline thrown out of focus behind. No particle effects, smoke or precipitation; light stays constant and flat throughout. Blond fringe and loose grass stir only faintly, and nothing changes state or colour across the shot. Cool, slightly desaturated overcast grade with muted greens and near-black wardrobe; the lime bottle is the sole saturated accent. Soft high-key ambient light, minimal contrast, clean digital capture with fine grain, calm and contemplative mood.",
+  "seed": 42
+}

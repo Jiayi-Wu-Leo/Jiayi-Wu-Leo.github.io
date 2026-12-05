@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OmniStage is a directable video generation model that combines unaligned appearance references with coarse 3D geometry and camera control.">
+  <meta property="og:title" content="OmniStage — Directable Video Generation">
+  <meta property="og:description" content="Cast in 2D, direct in 3D. Use appearance references, coarse geometry, and camera motion to direct generated videos.">
+  <meta property="og:image" content="https://jiayi-wu-leo.github.io/omnistage/assets/teaser.jpg">
+  <meta property="og:url" content="https://jiayi-wu-leo.github.io/omnistage/">
+  <link rel="canonical" href="https://jiayi-wu-leo.github.io/omnistage/">
+  <title>OmniStage — Directable Video Generation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172941;
+      background: #f3f6fb;
+      --muted: #475a70;
+      --line: #cbd6e1;
+      --accent: #153f70;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #1766a5; outline-offset: 4px; }
+
+    main { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    header { padding-block: clamp(2.75rem, 8vw, 6rem) 2rem; text-align: center; }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(3rem, 9vw, 6rem); letter-spacing: -.065em; line-height: 1; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.035em; line-height: 1.18; }
+    .subtitle {
+      max-width: 38em;
+      margin: 1.05rem auto 1.6rem;
+      font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .authors, .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+    .authors { max-width: 49rem; gap: .25rem 1rem; font-weight: 600; }
+    .authors li { white-space: nowrap; }
+    sup { margin-inline-start: .12em; font-size: .68em; }
+    .affiliations, .credit, figcaption { color: var(--muted); font-size: .94rem; }
+    .affiliations { margin-top: .65rem; }
+    .affiliations span { display: inline-block; margin-inline: .35rem; }
+    .credit { margin-top: .3rem; }
+    .links { gap: .65rem; margin-top: 1.4rem; }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .5rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .links a:hover { text-decoration: underline; }
+    .links .primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    section { padding-block: clamp(1.75rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+    section > p { max-width: 70ch; margin-block: .7rem 1.15rem; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: #fff;
+    }
+    figcaption { margin-top: .6rem; }
+    .examples { max-width: 56rem; margin-inline: auto; }
+    pre {
+      margin: .85rem 0 0;
+      padding: 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #fff;
+      font-size: .87rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>OmniStage</h1>
+      <p class="subtitle">Directable Video Generation by Routing Unaligned Appearance References to Coarse 3D Geometry</p>
+      <ul class="authors" aria-label="Authors">
+        <li>Jiayi Wu<sup>1,2</sup></li>
+        <li>Zhimin Chen<sup>2</sup></li>
+        <li>Rui Zhao<sup>2</sup></li>
+        <li>Florian Schiffers<sup>2</sup></li>
+        <li>Xinjie Li<sup>2</sup></li>
+        <li>Zhenyu Liao<sup>2</sup></li>
+        <li>Yezhou Yang<sup>2</sup></li>
+        <li>Vimal Bhat<sup>2</sup></li>
+      </ul>
+      <p class="affiliations"><span><sup>1</sup> University of Maryland, College Park</span><span><sup>2</sup> Amazon</span></p>
+      <p class="credit">This work was done during Jiayi Wu’s internship at Amazon.</p>
+      <ul class="links" aria-label="Project resources">
+        <li><a class="primary" href="#examples">View examples</a></li>
+        <li><a href="https://github.com/Jiayi-Wu-Leo/Jiayi-Wu-Leo.github.io/tree/main/omnistage#readme">Code and instructions</a></li>
+      </ul>
+    </header>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview">Cast in 2D, direct in 3D</h2>
+      <p>Arrange and animate coarse 3D models, set a camera trajectory, and choose 2D appearance references for each foreground subject and the background. Instance IDs connect the foreground references to their corresponding 3D models, so OmniStage can synthesize a video without pre-aligning the references to the scene.</p>
+      <figure>
+        <img src="assets/teaser.jpg" width="2400" height="1304" alt="OmniStage combines reference photos of two people, a vehicle, and a parking lot with a coarse animated 3D scene to generate a video.">
+        <figcaption>The 2D cast board defines appearance. The 3D stage defines motion, layout, and camera trajectory.</figcaption>
+      </figure>
+    </section>
+
+    <section id="examples" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">Examples</h2>
+      <p>Four scenes show the surface normals, instance IDs, and appearance references alongside frames from the generated videos.</p>
+      <figure class="examples">
+        <img src="assets/examples.jpg" width="1686" height="2210" loading="lazy" alt="Inputs and generated frames for basketball dribbling, park meditation, karate practice, and gym footwork.">
+        <figcaption><a href="assets/examples.jpg">View the full-resolution examples</a></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="citation">
+      <h2 id="citation">Citation</h2>
+      <pre><code>@article{wu2026omnistage,
+  title={OmniStage: Directable Video Generation by Routing Unaligned Appearance References to Coarse 3D Geometry},
+  author={Wu, Jiayi and Chen, Zhimin and Zhao, Rui and Schiffers, Florian and Li, Xinjie and Liao, Zhenyu and Yang, Yezhou and Bhat, Vimal},
+  year={2026}
+}</code></pre>
+    </section>
+  </main>
+</body>
+</html>
