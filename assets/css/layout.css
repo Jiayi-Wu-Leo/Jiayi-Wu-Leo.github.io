@@ -181,6 +181,25 @@ html.theme-changing *::after { transition: none !important; }
   margin-top: 24px;
   max-width: 790px;
 }
+.career-notice {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--orange-yellow-crayola);
+  border-radius: 0 12px 12px 0;
+  background: var(--glass-bg);
+  color: var(--light-gray);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.career-notice h2 {
+  margin-bottom: 5px;
+  color: var(--orange-yellow-crayola);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.career-notice strong { color: var(--white-2); font-weight: 600; }
+.career-notice a { display: inline; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .profile-bio { max-width: 830px; margin-top: 10px; }
 .profile-bio a { display: inline; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; margin-left: -10px; }
@@ -431,6 +450,7 @@ html.theme-changing *::after { transition: none !important; }
   .profile-portrait { flex-basis: 94px; }
   .profile-portrait img { border-radius: 16px; }
   .profile-focus { font-size: 18px; margin-top: 20px; line-height: 1.5; }
+  .career-notice { margin: 14px 0; padding: 12px 14px; font-size: 13px; }
   .profile-bio { font-size: 13px; margin-top: 8px; }
   .profile-links { margin-top: 8px; }
   .research-topics { display: block; margin-top: 14px; }
